@@ -224,7 +224,7 @@ function renderAboutContent() {
         <section>
             <p class="left-title">特别感谢</p>
             <div>
-                <p>段珊珊、安太然、罗璇、朱思博、高金、孟子、张一然、张子彦、刘唱</p>
+                <p>段珊珊、安太然、罗旋、朱思博、高金、孟子、张一然、张子彦、刘唱</p>
             </div>
         </section>
         <section>
