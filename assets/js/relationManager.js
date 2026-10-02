@@ -106,13 +106,6 @@ function getCenterPosition(element) {
     };
 }
 
-function getRelationLabel(relation, lang) {
-    const isEn = lang === "en";
-    if (isConceptRelation(relation)) return isEn ? "Conceptually Related" : RELATION_TYPES.concept;
-    if (isProposerRelation(relation)) return isEn ? "Same Proponent" : "\u540c\u4e00\u63d0\u51fa\u8005";
-    return relation || "";
-}
-
 // 创建直线路径（hover时使用）
 function createStraightPath(pos1, pos2) {
     return `M ${pos1.x} ${pos1.y} L ${pos2.x} ${pos2.y}`;
@@ -355,20 +348,126 @@ function drawLine(id1, id2, relation, fanIndex = 0, fanTotal = 1) {
     hitbox.setAttribute('d', mainPath);
     hitbox.setAttribute('fill', 'none');
     hitbox.setAttribute('stroke', 'transparent');
-    hitbox.setAttribute('stroke-width', '15');
+    // Keep a generous invisible hover corridor around the thin visual line so
+    // the pill does not disappear as soon as the pointer drifts a few pixels.
+    hitbox.setAttribute('stroke-width', '36');
     hitbox.setAttribute('pointer-events', 'stroke');
     hitbox.setAttribute('stroke-linecap', 'round');
     hitbox.style.cursor = 'pointer';
 
     // 添加交互事件
-    addLineInteractions(hitbox, visualLine, word1, word2, relation, id2, visualPath);
+    addLineInteractions(
+        hitbox,
+        visualLine,
+        word1,
+        word2,
+        relation,
+        id2,
+        visualPath,
+        pos2.x >= pos1.x
+    );
 
     // 保证 hitbox 在上面，视觉线在下面
     svg.appendChild(visualLine);
     svg.appendChild(hitbox);
 }
 
-function addLineInteractions(hitbox, visualLine, word1, word2, relation, targetId, mainPath) {
+function getClosestPointOnPath(path, clientX, clientY) {
+    const screenMatrix = path.getScreenCTM();
+    if (!screenMatrix) return null;
+
+    const pointer = new DOMPoint(clientX, clientY).matrixTransform(screenMatrix.inverse());
+    const pathLength = path.getTotalLength();
+    if (!Number.isFinite(pathLength) || pathLength <= 0) return null;
+
+    const sampleCount = Math.min(100, Math.max(24, Math.ceil(pathLength / 24)));
+    let closestLength = 0;
+    let closestDistance = Infinity;
+
+    for (let i = 0; i <= sampleCount; i++) {
+        const length = pathLength * i / sampleCount;
+        const point = path.getPointAtLength(length);
+        const distance = Math.hypot(point.x - pointer.x, point.y - pointer.y);
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestLength = length;
+        }
+    }
+
+    let step = pathLength / sampleCount;
+    for (let i = 0; i < 7; i++) {
+        const beforeLength = Math.max(0, closestLength - step);
+        const afterLength = Math.min(pathLength, closestLength + step);
+        const before = path.getPointAtLength(beforeLength);
+        const after = path.getPointAtLength(afterLength);
+        const beforeDistance = Math.hypot(before.x - pointer.x, before.y - pointer.y);
+        const afterDistance = Math.hypot(after.x - pointer.x, after.y - pointer.y);
+
+        if (beforeDistance < closestDistance) {
+            closestDistance = beforeDistance;
+            closestLength = beforeLength;
+        }
+        if (afterDistance < closestDistance) {
+            closestDistance = afterDistance;
+            closestLength = afterLength;
+        }
+        step /= 2;
+    }
+
+    const tangentOffset = Math.min(4, pathLength / 2);
+    const point = path.getPointAtLength(closestLength);
+    const tangentStart = path.getPointAtLength(Math.max(0, closestLength - tangentOffset));
+    const tangentEnd = path.getPointAtLength(Math.min(pathLength, closestLength + tangentOffset));
+    const screenPoint = new DOMPoint(point.x, point.y).matrixTransform(screenMatrix);
+    const screenTangentStart = new DOMPoint(tangentStart.x, tangentStart.y).matrixTransform(screenMatrix);
+    const screenTangentEnd = new DOMPoint(tangentEnd.x, tangentEnd.y).matrixTransform(screenMatrix);
+    let angle = Math.atan2(
+        screenTangentEnd.y - screenTangentStart.y,
+        screenTangentEnd.x - screenTangentStart.x
+    ) * 180 / Math.PI;
+
+    // Keep the label parallel to the line without ever rendering the word upside down.
+    if (angle > 90) angle -= 180;
+    if (angle < -90) angle += 180;
+
+    return { x: screenPoint.x, y: screenPoint.y, angle };
+}
+
+function positionLineTooltip(tooltip, path, event) {
+    const position = getClosestPointOnPath(path, event.clientX, event.clientY);
+    if (!position) return;
+
+    tooltip.style.left = `${position.x}px`;
+    tooltip.style.top = `${position.y}px`;
+    tooltip.style.transform = `translate(-50%, -50%) rotate(${position.angle}deg)`;
+}
+
+function renderLineTooltip(tooltip, wordLabel, targetIsRight) {
+    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrow.setAttribute("viewBox", "0 0 16 19");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.classList.add("relation-line-tooltip-arrow");
+
+    const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    arrowPath.setAttribute("d", "M1.45358e-06 10.3809L1.93333 8.44761L6.66667 13.35L6.66667 1.74845e-07L9.33333 2.91408e-07L9.33333 13.35L14.0667 8.44761L16 10.3809L8 18.6667L1.45358e-06 10.3809Z");
+    arrowPath.setAttribute("fill", "#43403B");
+    arrow.appendChild(arrowPath);
+
+    const label = document.createElement("span");
+    label.textContent = wordLabel;
+
+    tooltip.replaceChildren();
+    tooltip.classList.toggle("target-left", !targetIsRight);
+    tooltip.classList.toggle("target-right", targetIsRight);
+
+    if (targetIsRight) {
+        tooltip.append(label, arrow);
+    } else {
+        tooltip.append(arrow, label);
+    }
+}
+
+function addLineInteractions(hitbox, visualLine, word1, word2, relation, targetId, mainPath, targetIsRight) {
     let tooltipDiv = document.getElementById("tooltipDiv");
 
     hitbox.addEventListener('mouseenter', (e) => {
@@ -385,31 +484,16 @@ function addLineInteractions(hitbox, visualLine, word1, word2, relation, targetI
         
         visualLine.style.filter = 'drop-shadow(0 0 4px rgba(249, 214, 122, 0.6))'; // 发光效果
         
-        // 显示tooltip
+        // 在线上显示与局部线条角度一致的词条名标签
         const wordLabel = getLangText(word2?.term, state.currentLang) || String(targetId || "");
-        const relationLabel = getRelationLabel(relation, state.currentLang);
-        tooltipDiv.textContent = `${relationLabel}: ${wordLabel}`;
-        tooltipDiv.style.position = 'fixed';
-        tooltipDiv.style.background = '#1E1C16';
-        tooltipDiv.style.color = '#F9D67A';
-        tooltipDiv.style.padding = '6px 10px';
-        tooltipDiv.style.borderRadius = '6px';
-        tooltipDiv.style.fontSize = '13px';
-        tooltipDiv.style.fontWeight = '500';
-        tooltipDiv.style.pointerEvents = 'none';
-        tooltipDiv.style.zIndex = '9999';
-        tooltipDiv.style.display = 'block';
-        tooltipDiv.style.opacity = "1";
-        tooltipDiv.style.border = '1px solid #F9D67A';
-        tooltipDiv.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.3)';
-        tooltipDiv.style.left = (e.clientX + 12) + 'px';
-        tooltipDiv.style.top = (e.clientY + 12) + 'px';
+        renderLineTooltip(tooltipDiv, wordLabel, targetIsRight);
+        tooltipDiv.classList.add('relation-line-tooltip', 'is-visible');
+        positionLineTooltip(tooltipDiv, visualLine, e);
     });
 
     hitbox.addEventListener('mousemove', (e) => {
-        if (tooltipDiv && tooltipDiv.style.opacity === '1') {
-            tooltipDiv.style.left = (e.clientX + 12) + 'px';
-            tooltipDiv.style.top = (e.clientY + 12) + 'px';
+        if (tooltipDiv?.classList.contains('is-visible')) {
+            positionLineTooltip(tooltipDiv, visualLine, e);
         }
     });
 
@@ -455,14 +539,12 @@ function addLineInteractions(hitbox, visualLine, word1, word2, relation, targetI
 function hideTooltip() {
     const tooltipDiv = document.getElementById("tooltipDiv");
     if (tooltipDiv) {
-        tooltipDiv.style.opacity = '0';
-        tooltipDiv.style.display = 'none';
+        tooltipDiv.classList.remove('is-visible');
+        tooltipDiv.classList.remove('target-left', 'target-right');
         tooltipDiv.textContent = '';
-        // 清除可能的样式
-        tooltipDiv.style.border = '';
-        tooltipDiv.style.boxShadow = '';
-        tooltipDiv.style.color = '';
-        tooltipDiv.style.background = '';
+        tooltipDiv.style.left = '';
+        tooltipDiv.style.top = '';
+        tooltipDiv.style.transform = '';
     }
 }
 

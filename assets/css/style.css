@@ -189,6 +189,45 @@ h1.English {
     pointer-events: stroke;
 }
 
+#tooltipDiv.relation-line-tooltip {
+    position: fixed;
+    display: none;
+    padding: 5px 12px 6px;
+    border-radius: 999px;
+    background: #F9D67A;
+    color: #111;
+    font-family: "ChillDIN", "Barlow Condensed", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    transform-origin: center;
+}
+
+#tooltipDiv.relation-line-tooltip.is-visible {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#tooltipDiv .relation-line-tooltip-arrow {
+    display: block;
+    width: 14px;
+    height: 16.5px;
+    flex: 0 0 auto;
+}
+
+#tooltipDiv.target-left .relation-line-tooltip-arrow {
+    transform: rotate(90deg);
+}
+
+#tooltipDiv.target-right .relation-line-tooltip-arrow {
+    transform: rotate(-90deg);
+}
+
 
 
 /* 单词节点 */
