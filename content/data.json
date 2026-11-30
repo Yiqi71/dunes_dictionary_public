@@ -7860,6 +7860,130 @@
         }
       ],
       "online_date": "2026/11/01"
+    },
+    {
+      "id": 56,
+      "term": {
+        "zh": "纯过日子人",
+        "en": "Everyday-lifer"
+      },
+      "termOri": "chún guò rì zi rén",
+      "concept_image": "",
+      "sm_title": {
+        "zh": "「纯过日子」消解了崇高，或是可以构成崇高？孕育了妥协，还是孕育了抵抗？",
+        "en": ""
+      },
+      "proposers": [
+        {
+          "name": {
+            "zh": "中文互联网网民群体",
+            "en": "Chinese Internet Users",
+            "ori": ""
+          },
+          "year": {
+            "zh": "",
+            "en": ""
+          },
+          "role": {
+            "zh": "",
+            "en": ""
+          },
+          "image": ""
+        }
+      ],
+      "source": {
+        "zh": "澎湃新闻，《“纯过日子人”走红，但真的存在所谓的“纯”过日子吗？ (\"Pure Everyday-Lifer\" Goes Viral, But Does \"Pure\" Daily Living Really Exist?)》，上海: 澎湃新闻 (The Paper)，2026。原著为中文报道，尚无外文翻译。",
+        "en": "#The Paper#, \"'Everyday-lifer (chún guò rì zi rén, 纯过日子人)' Goes Viral, But Does 'Pure' Daily Living Really Exist?\" (#\"Chun guorizi ren\" zouhong, dan zhende cunzai suowei de \"chun\" guorizi ma?#), Shanghai: #The Paper#, 2026. Original work in Chinese; no English translation available."
+      },
+      "source_image": "",
+      "related_works": [
+        {
+          "zh": "吴飞，《浮生取义：对华北某县自杀现象的文化解读 (Suicide and Justice: A Cultural Interpretation of Suicide in a North China County)》，北京: 中国人民大学出版社 (Renmin University of China Press)，2009。中国大陆已出版，中国人民大学出版社。",
+          "en": "Fei Wu, #Suicide and Justice: A Cultural Interpretation of Suicide in a North China County# (#Fusheng quyi: Dui Huabei mou xian zisha xianxiang de wenhua jiedu#), Beijing: Renmin University of China Press, 2009. Published in Mainland China, Renmin University of China Press."
+        },
+        {
+          "zh": "项飙、吴琦，《把自己作为方法：与项飙谈话 (Self as Method: Thinking Through China and the World)》，上海: 上海文艺出版社 (Shanghai Literature & Art Publishing House)，2020。中国大陆已出版，上海文艺出版社；港台有译本，行人文化实验室。",
+          "en": "Biao Xiang, #Self as Method# (#Bazi ji zuowei gongju#), Shanghai: Shanghai Literature & Art Publishing House, 2020. Published in Mainland China, Shanghai Literature & Art Publishing House."
+        }
+      ],
+      "domain": {
+        "zh": "学科类型",
+        "en": "domain"
+      },
+      "proposing_country": "CN",
+      "proposing_time": "2026",
+      "contributors": [
+        {
+          "name": {
+            "zh": "飞樾",
+            "en": "Feiyue"
+          },
+          "role": {
+            "zh": "沙丘研究所创始人",
+            "en": "Founder of Dunes Workshop"
+          }
+        }
+      ],
+      "contribute_date": "2026/11/21",
+      "editors": [
+        {
+          "zh": "沙丘研究所（Gemini 4.0 Hydrogen Thinking 及 ChatGPT 6-High 辅助文献查询、释义润色与归档。“回声”文字部分不含任何 AI 介入。）",
+          "en": "Dunes Workshop (Assisted by Gemini 4.0 Hydrogen Thinking and ChatGPT 6-High for literature lookup, gloss refinement, and archiving. The \"Echo\" text contains zero AI involvement.)"
+        }
+      ],
+      "edit_date": "No edit date yet.",
+      "brief_definition": {
+        "zh": "退却宏大叙事、专注微观日常与生计维系的生活实践者",
+        "en": "Pragmatic everyday practitioners who retreat from grand narratives to focus on the minutiae of daily life and making a living."
+      },
+      "extended_definition": {
+        "zh": [
+          "下班后推开菜市场的门帘，在摊位前仔细比对哪把青菜更新鲜，盘算着今晚做什么汤、明天备什么小菜。回到家，洗菜、擦地、给盆栽浇水。手机不断推送关于宏大议题的争论，你耸耸肩，并不打算多看一眼。",
+          "“纯过日子人”一词于2026年在中文社交平台上流行开来，指代一批逐渐厌倦消费攀比与过度自我审视的年轻人。他们不再为了维持社交平台上光鲜的生活形象而勉强自己支付额外的品牌溢价，也不再执着于剖析原生家庭的影响，或卷入无休止的宏大叙事之争，而是将精力收拢回三餐四季、健康与储蓄之中。 这一概念兼具消费理性与心理防御的双重意涵——通过掌控眼前的具体生活，个体得以在不确定的时代重建踏实感。 不过，舆论对此亦存分歧：支持者赞赏其清醒务实、不再受消费主义裹挟；批评者则担忧，当年轻人逐渐疏离文化审美与公共表达，所谓的“纯过日子”也可能滑向过度保守与自我封闭。"
+        ],
+        "en": [
+          "After work, you push aside the plastic strip curtain at the wet market, carefully comparing bunches of greens at a stall to see which is fresher, mentally mapping out what soup to simmer tonight and what side dishes to prep for tomorrow. Back home, you wash the vegetables, mop the floor, and water the potted plants. Your phone buzzes with push notifications debating sweeping social issues; you shrug, with no intention of giving them a second glance.",
+          "The term \"Everyday-lifer (chún guorìzi rén, 纯过日子人)\" gained traction on Chinese social media in 2026, referring to a cohort of young adults growing weary of conspicuous consumption and relentless self-scrutiny. They no longer stretch their budgets to pay brand markups just to curate a glossy lifestyle online, nor do they obsess over dissecting the traumas of their families of origin or getting embroiled in endless debates over grand narratives. Instead, they pull their energy back into daily meals, the rhythm of the seasons, their health, and their savings. The concept carries a dual significance of consumer rationality and psychological defense—by taking charge of the tangible realities right in front of them, individuals regain a sense of groundedness in an uncertain era. Public opinion, however, remains divided: supporters praise their clear-eyed pragmatism and refusal to be held hostage by consumerism, while critics worry that as young people drift away from cultural aesthetics and public expression, this ethos of \"just getting by\" risks sliding into excessive conservatism and insularity."
+        ]
+      },
+      "example_sentence": {
+        "zh": "作为新闻媒体编辑的她，下班后并没有看评论区的习惯，而是花时间研究应季食材和记账软件，彻底成了一名踏实的“纯过日子人”。",
+        "en": "Working as a news editor, she doesn't make a habit of scrolling through the comment sections after work; instead, she spends her time exploring seasonal ingredients and budgeting apps, having fully settled into being a grounded \"Everyday-lifer (chún guò rì zi rén, 纯过日子人).\""
+      },
+      "diagrams": [],
+      "related_terms": [],
+      "commentAbs": {
+        "content": {
+          "zh": "暂无导读",
+          "en": "No abstract info yet."
+        },
+        "author": {
+          "zh": "暂无作者信息",
+          "en": "No author info yet."
+        }
+      },
+      "comments": [
+        {
+          "content": {
+            "zh": "最近，“纯过日子人”成了一个热词，尤其是年轻人形容自己开始“实用主义”，注重实惠、低价和身体健康，甚至养生：自己做饭、刷红果短剧、周末去公园晒背。不仅如此，还与互联网的“风口”、“话术”做脱钩：不炒股、不在文艺作品里找共鸣，不抢小众电影票，不再内耗，也不再靠深刻理论检验人生轨迹，不谈论原生家庭，把注意力收回到买菜、做饭、睡觉、刷短剧、下楼遛弯这些日常之事上。\n令我感兴趣的是，很多近年来的学术作品同样关注“过日子”这个概念：“everyday”、“日常”、“实践”、“ordinary”、“普通”、日复一日的日子如何被“过”……不过，这个“过”中包含着什么？\n当然，我们很容易说，日常是一种妥协；也很容易可以说，日常孕育着抵抗。我们可以说过日子是奇崛狂放的生活想象的消失，取而代之的是沙发、短剧、没有悬念的 happy ending。\n尖锐的批评者会说，这是后新自由主义时代的一种生存姿势：上升通道收窄、风险被个人化之后，人们只好紧紧抓住最简单的生活，劳伦·贝兰特（Lauren Berlant）在 #Cruel Optimism#（《残酷的乐观》）里描述过这种处境：“美好生活”的幻想磨损之后，人们转向横向的、低强度的自我维持。\n疲惫时代，人们开始向往情绪稳定，赞美通透，而所谓的通透，又是什么呢？\n在这篇文章里，我试图回顾一些着眼于“过日子”、“日常”的社会理论；探讨一下，“过”日子的时候，什么是“过”？最后，我们也会谈谈“日子”的丰富可能性。\n当代哲学与人类学学者吴飞的《浮生取义》取自对河北省农村自杀案例的田野调查。在这本书里，吴飞就提到了“过日子”与“做人”的概念。对于生活在日常文化之中的我们，这两个概念听起来“小题大做”，而他却将这些概念视作理解人们如何实践道德、实现正义的关键。他甚至写到，被看见、被认可、被公道地对待，都与一个人是否能合理地“过日子”和“做人”相关。\n“浮生”是轻的，是日复一日、转瞬即逝；“取义”是重的。他试图证明，在日常生活中，总是有一些司空见惯的词汇和说法，但真正探讨起来，它们可能沉重到难以承受，涉及个体生命存在于世间的根本价值。\n这本书的论点最后或许并不骇人，其中却悄悄藏了许多令人唏嘘的生命的案例，全部都是他们在谈如何“过日子”甚至“混日子”，同时又包杂了委屈、痛苦、与挣扎，读来令人怅惘，忽而失落，又忽而眼酸。\n他写到：“在我遇到的众多自杀者中，完全混日子的人为数很少；绝大多数是人人过日子，但是又无法过上好日子的人。”\n或许，在“纯过日子”中，比“过”更难做到的是“纯”——“纯”字指向了一种具体体验，也就是所谓“蹉跎人生”：想什么想、活着就完了，不去过多地思考和追求，一切从实用出发。\n但与此同时，仅仅是“实用”的生活，也充满了随时脱轨、出现未知数的变化、动荡。这个“纯”又有一种刻意的自我限制、甚至是压制：压制自己有可能不安的内心，也用言语压制着随时可能踩空的生活。\n法国上个世纪的社会理论家米歇尔·德·塞尔托（Michel de Certeau）的《日常生活实践》最常被引用的，是他对“战术”（tactics，沙丘研究所旧文也有展开过这个概念：用微反叛的方式夺回社区生活）的描述：没有自己地盘的人，只能在别人的地盘上见缝插针。他举的例子叫 #la perruque#（字面意思是“假发”）：工人在上班时间、用厂里的边角料，给自己做个小玩意儿。换到今天，大概就是在工位上用公司的网追完一集短剧。\n比较少被读、却同样有趣的是这套书的第二卷。第二卷写居住与做饭。吕斯·贾尔（Luce Giard）访谈了许多女性怎样做饭，把厨房里的手艺当作一种有记忆、有判断、有身体的知识：知道剩菜放几天会坏、知道外婆的方子里哪一步可以偷懒——这些都算知识。“纯过日子人三件套”里最不起眼的“自己做饭”，但这难道不是一门学问？只是说，这是一门很少被当成学问的学问。\n人类学家大卫·格雷伯（David Graeber）以他的行动主义而闻名，他把直接行动定义为“仿佛一个人已经自由了一样去行动。（The defiant insistence on acting as if one is already free.）”被简化的这句口号“仿佛已经自由了（as if already free）”也成为了他去世后纪念他的文章合集的书名。\n他爱举的例子很朴素：一个镇子的水被垄断了，到镇长家门口喊口号是抗议，把镇长家门堵上是公民不服从，而直接行动是：自己去挖一口井。\n对他来说，过日子的解放性就在这口井里：不等房价、算法和政治理念，先在自己的厨房、饭桌和周末里，按一个自由人的方式安排时间。过日子，就是直接解决问题。\n人类学家微依那·达斯（Veena Das）大概是谈“暴力”与“日常”时绕不开的人。她研究印度暴乱中的幸存者，尤其是女性在战后的生活时，看到她们没有走向宏大的“罪与罚”，也没有走向宗教式的超越，而是“下降”：回到做饭、照顾、维持亲属关系。达斯把它称为“把词带回家”：把生活从那些失控了的词语的流通里收回来，以此证明生活仍然可能。\n她在对德里的低收入社区的田野研究中提到，日常的敌人不是大屠杀，而是装电表这样看似简单的事情：这个社区在行政上不算“认可的居住区”。所以，装电表意味着——请人画一张住区地图，再拿去让好几个部委盖章认证；写没完没了的申诉信；一趟趟跑办公室、排队；挨家挨户动员足够多的居民支持；准备宣誓书，保证会按时交电费；同时还得防着围绕偷电和勒索长出来的黑帮势力。达斯说，如实呈现这份劳动的强度，是“我们视为平常之物的非凡。（the extraordinariness of what we accept as ordinary.）”\n她写到：“相反，我感兴趣的是，概念是如何变得，或本来就是易受经验影响的。（Instead, I am interested in the way concepts become or are vulnerable to experience.）”\n解放与妥协两者都把过日子看得太单一，也太一蹴而就：它们都没有把过日子当成一种活动，一种人们每天在做、每天都得重新做的事。微依那·达斯在形容这种生活的时候用了三个词：习惯（habituation），重复（repetition），暗流（undercurrents）。回想起来，这似乎确实说明“过”的波澜不惊也需要一种再生产式的刻意营造。\n而这种营造，是达斯所观察的“日常道德”（ordinary ethics），或许也是吴飞所观察的、在消退也值得被审问的“礼”，也或许是一种“as-if pockets”式的创造：\n汉学家普鸣（Michael Puett）在与克里斯提娜·格罗斯-洛（Christine Gross-Loh）合写的《哈佛中国哲学课》里讲，孔子的礼仪需要一种“as if”，“仿佛如此”。他说，我们一直在制造一些“仿佛如此”的小口袋（as-if pocket）：\n“我们不断创造出种种‘仿佛如此’的‘现实’。这些 as-if pockets 与我们的现实生活之间确实存在着某种断裂，但我们所追求的并非让自己变得更像那些‘仿佛如此’的空间里所呈现出的样子，似乎倒是在学习如何妥善地应对各种境况。”\n这和格雷伯的 as if 正好互为镜像。格雷伯的 as if 是政治解放的：假装已经自由，于是去挖井；孔子的 as if 是伦理的，甚至，如同吴飞所提的例子，是“亲亲相隐”的，是令人失望而不得不如此的：假装已经和睦，于是先把饭吃了。一个对着外面的结构，一个对着里面的惯性，而“过日子”是两样都要：既要直接行动，也要维持穿渡日常的这条独木桥的扶手，我想它自有的矛盾就在这里。\n这又让我想到之前和沙丘其他成员讨论过而想写的一个词：“张力”。先是“性张力”，然后什么都可以有张力：一个人把一碗面吃得呼噜作响，叫“饭张力”；一只猫在太阳底下睡得四仰八叉，叫“睡张力”。张力和过日子有关系吗？我觉得，对张力这种非凡、高潮的期待和神往，以及张力所呼唤出的美学期待，与过日子的平庸看似是一种对立，又显然是一种统一。\n近几年的学术创造在性格上——如果学术创作是有性格的话——似乎也映照了这一组形象：一面是下沉进日常的兢兢求索，一面则是对呼风唤雨的超理性力量的狂想。它们当然，一起对应着一种制度性的失望。\n就在中文互联网流行“纯过日子”的同一时期，英文互联网上也滚起了一个雪球：“You met me at a very Chinese time in my life.（你在我人生中一个非常‘中国’的时期遇见了我。）”\n它模仿的是电影《搏击俱乐部》的最后一句台词“You met me at a very strange time in my life.（你在我人生中一个非常奇怪的时期遇见了我。）”到 2026 年初，它衍生出了 Chinamaxxing（把“中国式”拉满）和“u will turn Chinese tomorrow（你明天就会变成中国人）”之类的变体：喝热水、喝粥、穿红色祈福、在室内穿拖鞋。\n这是不是英文互联网中的“纯过日子人”？有趣的是，他们用“中国式”来完成这样的表达。仿佛只要带着一些中国符号生活，就是在修身养性、自我照看。哈佛研究者方天宇在 #WIRED# 的一篇报道里说，这些梗与其说在描绘中国，不如说是在投射美国生活中不如意的一切、美国梦的衰败。\n与此同时，中文互联网则以这个词在理解美国：“斩杀线”。基于一些事实但又显然带有不少奇谭式的演绎，中文博主发明了这个词来描绘美国人的生活处在崩溃边缘的状况，一次裁员或事故就足以让中产流落街头。\n在这样的背景下，东西半球互相对望的这两股网络热潮，与其说是调侃彼此的笑话，不如说折射出一种共同的焦虑。当制度性的保障日渐稀薄、勉力维持后新自由主义的体面生活成为一种全球普遍的困境，人们便只能退回到最具体的身体知觉与一餐一饭里，试图抓住一个暂时的解。\n“过日子”确实既是一场撤退、一场自洽，又隐隐约约地令我们感叹着它的暗流涌动。人们隐隐有不甘和渴望，又在平静与焦急中寻求平衡。我们很难说，“纯过日子”这个词的流行有多么令我们意外：它是一个情理之中的热词。\n对于沙丘词典来说，在我们坚持尝试解词已经几年来的今天，互联网热词往往给我们一种“原来也没什么好解释的”的感觉，但这往往是因为，就像我们很难发现究竟该如何“看”、如何“听”、如何体验“日常”这一永远在重复、却又绝不回溯的滔滔之流一样，我们总在与奇崛相遇，也总在看着它们滑走。在这一次又一次的“习惯（habituation）”和“重复（repetition）”中，我们依然保持着对可能性的好奇。\n最后为大家送一句我很喜欢的书评，来自王德威为黎紫书《流俗地》写的代序《盲女古银霞的奇遇》：\n“然而生命再庸庸碌碌，也偶有灵光闪烁。这里没有天意使然，甚至无关什么人性光辉，却足以让我们理解现实的无情与有情，人之为人的流俗与不俗，自有一份庄严意义。”\n“You met me at a very ordinary time in my life.”",
+            "en": "Recently, \"Everyday-lifer (chún guò rì zi rén, 纯过日子人)\" has become a buzzword, used especially by young people to describe a turn toward \"pragmatism\"—prioritizing value for money, low costs, and physical health, even traditional wellness routines: cooking their own meals, binge-watching Hongguo micro-dramas, and sunbathing their backs in the park on weekends. More than that, it signals a decoupling from internet hype cycles and buzzwords: no stock trading, no searching for emotional resonance in art-house works, no scrambling for indie film tickets, no more mental self-friction, no measuring one's life trajectory against grand theories, and no dissecting families of origin. Instead, they pull their attention back to everyday tasks—buying groceries, cooking, sleeping, scrolling through short dramas, and taking a stroll downstairs.\nWhat fascinates me is that much recent scholarship has also zeroed in on this concept of \"living day to day\": \"everyday,\" #rìcháng# (\"daily\"), \"practice,\" \"ordinary,\" #pǔtōng# (\"common\"), and how day-after-day existence is actively \"lived.\" Still, what does this very act of \"living\" entail?\nOf course, it is easy to call the everyday a form of compromise; it is just as easy to say the everyday harbors resistance. We could say that living day to day marks the vanishing of wild, audacious imaginations of life, replaced by the couch, micro-dramas, and suspense-free happy endings.\nSharp critics would call this a survival posture in the post-neoliberal era: as upward mobility narrows and risks are individualized, people are left clinging to the simplest forms of living. Lauren Berlant described this predicament in #Cruel Optimism#: once fantasies of the \"good life\" fray, people turn toward lateral, low-intensity modes of self-maintenance.\nIn an age of exhaustion, people yearn for emotional stability and praise \"clarity of mind\"—yet what, precisely, is this so-called clarity?\nIn this essay, I attempt to revisit social theories centered on \"living day to day\" and \"the everyday,\" exploring what it actually means to \"live\" out one's days, before turning to the rich possibilities embedded within the days themselves.\nContemporary philosopher and anthropologist Fei Wu's #Suicide and Justice: A Cultural Interpretation of Suicide in a North China County# (#Fusheng quyi#) draws on fieldwork examining rural suicide cases in Hebei Province. In the book, Wu brings up the concepts of #guorizi# (\"living day to day\") and #zuoren# (\"conducting oneself as a moral person\"). To those of us immersed in everyday culture, these two phrases sound like making a mountain out of a molehill, yet he treats them as the key to understanding how people practice morality and achieve justice. He even writes that being seen, being recognized, and being treated fairly are all tied to whether one can properly #guorizi# and #zuoren#.\n#Fusheng# (\"floating life\") is light—day after day, fleeting and transient—while #quyi# (\"choosing righteousness\") is heavy. He seeks to prove that in daily life, there are always commonplace words and expressions that, when truly unpacked, prove unbearably weighty, touching upon the fundamental value of an individual's existence in the world.\nThe book's thesis may not seem shocking at first glance, yet quietly tucked within its pages are heartbreaking life stories—every single one speaking of how people try to \"get by\" or even \"drift through life,\" laced with grievance, pain, and struggle. Reading them leaves one wistful, suddenly downcast, and on the verge of tears.\nHe writes: \"Among the many people who died by suicide whom I encountered, very few were simply drifting through life; the vast majority were earnestly trying to live day to day, yet found themselves unable to live a good life.\"\nPerhaps, in \"purely living day to day,\" what is even harder to achieve than \"living\" is the \"pure\"—a word pointing toward a specific lived experience, namely \"letting life slip by\": why overthink, just stay alive, don't dwell on excessive reflection or ambition, and approach everything strictly from utility.\nYet at the same time, a purely \"pragmatic\" life is also fraught with sudden derailments, unforeseen shifts, and turbulence. This \"purity\" thus carries a deliberate self-limitation, even self-suppression: suppressing a potentially restless inner life, and using language to hold down a reality that could give way beneath one's feet at any moment.\nIn 20th-century French social theorist Michel de Certeau's #The Practice of Everyday Life#, the most frequently cited passage is his account of \"tactics\" (a concept Dunes Workshop has also unpacked in an earlier piece: reclaiming community life through micro-rebellions): those without a turf of their own can only poach opportunities on someone else's ground. His signature example is #la perruque# (literally \"the wig\"): a worker using company time and scrap materials at the factory to craft a trinket for themselves. Translated into today's world, that is roughly the equivalent of finishing an episode of a micro-drama at your workstation using the office Wi-Fi.\nLess frequently read, yet equally fascinating, is the second volume of the series, which examines dwelling and cooking. Luce Giard interviewed numerous women about how they cook, treating culinary craft as a form of knowledge rooted in memory, judgment, and the body: knowing how many days leftovers keep before spoiling, knowing which step in a grandmother's recipe can be safely skipped—all of this counts as knowledge. Among the \"Everyday-lifer (chún guò rì zi rén, 纯过日子人)\" starter pack, \"cooking for oneself\" seems the most unremarkable—yet isn't this a discipline in its own right? It is simply a discipline rarely recognized as one.\nAnthropologist David Graeber, renowned for his activism, defined direct action as \"the defiant insistence on acting as if one is already free.\" The distilled slogan \"as if already free\" also became the title of a posthumous essay collection honoring his work.\nHis favorite example was disarmingly simple: if a town's water supply is monopolized, chanting slogans outside the mayor's house is protest, blocking the mayor's door is civil disobedience, and direct action is going out and digging a well yourself.\nFor him, the emancipatory power of living day to day resides inside that very well: without waiting for housing prices, algorithms, or political ideologies to change, you start right in your own kitchen, at your dining table, and on your weekends, arranging your time the way a free person would. Living day to day means solving problems directly.\nAnthropologist Veena Das is virtually impossible to bypass when discussing \"violence\" and \"the everyday.\" Studying survivors of communal riots in India—particularly women rebuilding their lives in the aftermath—she observed that they turned neither toward grand frameworks of \"crime and punishment\" nor toward religious transcendence, but instead \"descended\": returning to cooking, caregiving, and sustaining kinship ties. Das calls this \"bringing words back home\"—reclaiming life from the circulation of words spun out of control, thereby proving that life remains possible.\nIn her fieldwork in a low-income neighborhood in Delhi, she notes that the enemy of the everyday is not a massacre, but something seemingly as mundane as getting an electricity meter installed: because the settlement was not administratively recognized as an \"authorized colony,\" getting a meter meant hiring someone to draw a map of the neighborhood and getting it stamped across multiple ministries; writing endless petitions; making trip after trip to government offices and standing in line; going door-to-door to rally enough residents' support; preparing affidavits pledging to pay bills on time; all while fending off criminal syndicates grown around power theft and extortion. Das remarks that faithfully rendering the sheer intensity of this labor reveals \"the extraordinariness of what we accept as ordinary.\"\nAs she writes: \"Instead, I am interested in the way concepts become or are vulnerable to experience.\"\nBoth emancipation and compromise view living day to day too simplistically, as something accomplished all at once: neither treats it as an ongoing activity, something people do every day and must remake every single day. When describing this mode of living, Veena Das uses three words: habituation, repetition, and undercurrents. Looking back, this indeed suggests that the unruffled surface of \"getting by\" itself requires a deliberate, reproductive effort.\nAnd this deliberate crafting is what Das observes as \"ordinary ethics,\" perhaps also what Fei Wu observes as #li# (ritual propriety)—fading yet still worthy of interrogation—or perhaps a creation akin to \"as-if pockets\":\nIn #The Path: What Chinese Philosophers Can Teach Us About the Good Life#, co-authored with Christine Gross-Loh, sinologist Michael Puett explains that Confucian ritual requires a sense of \"as if.\" We are constantly creating small \"as-if pockets,\" he notes:\n\"We are constantly creating 'realities' that are 'as if.' There is indeed a disconnect between these as-if pockets and our actual lives, yet what we are pursuing is not to become more like what is enacted inside those 'as-if' spaces; rather, we seem to be learning how to respond appropriately to various situations.\"\nThis forms a perfect mirror image to Graeber's \"as if.\" Graeber's \"as if\" is politically emancipatory: act as if you are already free, and go dig a well. Confucius's \"as if\" is ethical—and even, as in the examples Fei Wu cites, akin to \"mutual concealment among kin,\" something disappointing yet unavoidable: act as if harmony already prevails, and sit down to eat first. One confronts external structures; the other navigates internal inertia. \"Living day to day\" demands both: taking direct action while also holding onto the handrail along the single-plank bridge of daily survival. Herein, I think, lies its inherent contradiction.\nThis reminds me of a word I previously discussed writing about with other members of Dunes Workshop: \"tension.\" First came \"sexual tension,\" and soon everything could have tension: someone slurping a bowl of noodles loudly has \"meal tension\"; a cat sprawled fast asleep in the sun has \"sleep tension.\" Does tension have anything to do with living day to day? To me, the yearning and aesthetic expectation evoked by the extraordinary climax of \"tension,\" and the sheer ordinariness of living day to day, appear on the surface to be opposites—yet are clearly two sides of the same coin.\nIn recent years, the temperament of academic production—if academic writing can be said to have a temperament—seems to mirror this very pairing: on one side, a painstaking descent into the everyday; on the other, grandiose fantasies of super-rational powers capable of summoning wind and rain. Both, of course, respond to an underlying institutional disillusionment.\nAt the very same time that \"purely living day to day\" went viral on the Chinese internet, a parallel snowball began rolling across the Anglophone web: \"You met me at a very Chinese time in my life.\"\nParodying the final line of #Fight Club#—\"You met me at a very strange time in my life\"—by early 2026 it had spawned variants like \"Chinamaxxing\" and \"u will turn Chinese tomorrow\": drinking hot water, eating congee, wearing red for good luck, and slipping into house slippers indoors.\nIs this the Anglophone internet's version of the \"Everyday-lifer (chún guò rì zi rén, 纯过日子人)\"? Intriguingly, they channel this expression through \"Chineseness\"—as if simply living with a few Chinese cultural markers amounts to self-cultivation and self-care. As Harvard researcher Tianyu Fang noted in a #WIRED# article, these memes say less about China than they do about projecting everything unsatisfactory in American life and the decline of the American Dream.\nMeanwhile, the Chinese internet has been making sense of the United States through another buzzword: \"kill line\" (#zhansha xian#). Grounded in certain realities yet clearly embellished with tall-tale flourishes, Chinese bloggers coined the term to describe how precarious American life has become—where a single layoff or accident is enough to leave the middle class homeless on the streets.\nAgainst this backdrop, these two viral trends gazing at each other across the Eastern and Western hemispheres are less mutual jokes than reflections of a shared anxiety. As institutional safety nets grow threadbare and merely maintaining a post-neoliberal standard of decent living becomes a universal global predicament, people can only retreat into immediate bodily sensations and one meal at a time, grasping for a temporary truce.\nLiving day to day is indeed both a retreat and a form of inner reconciliation, yet one whose quiet undercurrents subtly move us. Beneath the surface linger quiet restlessness and longing, forever seeking balance between calm and anxiety. It is hard to say the popularity of \"purely living day to day\" comes as much of a surprise: it is a buzzword entirely in keeping with the times.\nFor Dunes Dictionary, after several years of persistently trying to unpack words, internet buzzwords often leave us feeling that \"there really isn't much to explain after all.\" Yet this is largely because—much like how hard it is to discover how to truly \"see,\" \"hear,\" and experience \"the everyday,\" that surging river forever repeating yet never flowing backward—we are constantly encountering the extraordinary, and constantly watching it slip right past us. Through this endless cycle of \"habituation\" and \"repetition,\" we nevertheless hold onto our curiosity for what remains possible.\nTo close, let me leave you with a passage from a book review I deeply love, written by David Der-wei Wang as a preface to Zishu Li's #Worldly Land# (#Liusudi#), titled \"The Adventures of the Blind Woman Gu Yinxia\":\n\"Yet however mundane a life may be, flashes of spiritual light still flicker from time to time. There is no divine providence at work here, nor even anything to do with the glory of human nature; still, it is enough for us to comprehend both the ruthlessness and the tenderness of reality—and the quiet dignity inherent in the ordinary yet extraordinary business of being human.\"\n\"You met me at a very ordinary time in my life.\""
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "",
+            "en": ""
+          },
+          "background": {
+            "zh": "",
+            "en": ""
+          },
+          "date": "2026/11/21"
+        }
+      ],
+      "online_date": "2026/11/30"
     }
   ]
 }
