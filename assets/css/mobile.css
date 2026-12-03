@@ -462,7 +462,7 @@
   #about-panel .panel-bottom .diagram-caption {
     color: #FAF4E5;
     text-align: justify;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;
@@ -642,7 +642,7 @@
     border-radius: 999px;
     background: #EEE9DB;
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.1px;

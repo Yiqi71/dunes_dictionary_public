@@ -13,6 +13,7 @@ import {
     updateRelations
 } from "./relationManager.js"
 
+import { panelFontKeys, prefetchFonts, prepareFontRegion } from "./fontLoading.js";
 import { applyStintFallbackIn } from "./fontFallback.js";
 import { getDisplayOriText } from "./oriDisplay.js";
 import { getOrCreateDeviceId } from "./device-id.js";
@@ -872,18 +873,30 @@ function filterProposer(name) {
 
 
 // Floating panel visibility and layout
-export function showFloatingPanel() {
+function prepareActiveTabFonts(tabName) {
+    const lang = normalizeLang(state.currentLang);
+    const area = tabName === "comment" ? "echoes" : "entry";
+    const panel = queryFloating(tabName === "comment" ? ".panel-comment" : ".panel-entry");
+    const ready = prepareFontRegion(panel, panelFontKeys(area, lang, state.focusedNodeId));
+    if (area === "entry" && state.focusedNodeId != null) {
+        prefetchFonts(panelFontKeys("echoes", lang, state.focusedNodeId), { next: true });
+    }
+    return ready;
+}
+
+export function showFloatingPanel(initialTab = "entry") {
     const panel = getFloatingPanel();
-    if (!panel) return;
+    if (!panel) return Promise.resolve();
+    const fontsReady = prepareActiveTabFonts(initialTab);
     panel.classList.remove('hidden');
     isPanelVisible = true;
     document.dispatchEvent(new CustomEvent('floating-panel:show'));
 
     ensureExpandButton();
     
-    // Render both panels
-    renderPanelSections();
-    renderCommentSection();
+    // Render the requested tab. The other tab is rendered when selected.
+    renderedCommentKey = null;
+    if (initialTab === "entry") renderPanelSections();
 
     // Reset tab button state and active panels.
     const allTabs = queryAllFloating('.panel-tabs button');
@@ -897,6 +910,7 @@ export function showFloatingPanel() {
     if (entryPanel) entryPanel.classList.add('active');
     if (commentPanel) commentPanel.classList.remove('active');
     currentTab = "entry";
+    if (initialTab === "comment") switchTab("comment");
 
     const view = document.getElementById("universe-view");
     view.style.left = "-18vw";
@@ -915,6 +929,7 @@ export function showFloatingPanel() {
     setTimeout(() => {
         updateScrollHandlers();
     }, 100);
+    return fontsReady;
 }
 
 function ensureExpandButton() {
@@ -1227,6 +1242,9 @@ function buildDiagramCarousel(items, lang, options = {}) {
     return carousel;
 }
 
+let renderedEntryKey;
+let renderedCommentKey;
+
 export function renderPanelSections() {
     let currentWord = window.allWords.find(w => w.id == state.focusedNodeId);
     if (!currentWord) return;
@@ -1237,6 +1255,7 @@ export function renderPanelSections() {
 
     const entryPanel = queryFloating('.panel-entry');
     if (!entryPanel) return;
+    renderedEntryKey = `${lang}:${currentWord.id}`;
 
     // Upper section
     const title = entryPanel.querySelector('.panel-top');
@@ -1386,6 +1405,7 @@ function renderCommentSection() {
 
     const commentPanel = queryFloating('.panel-comment');
     if (!commentPanel) return;
+    renderedCommentKey = `${lang}:${currentWord.id}`;
     const panelMain = commentPanel.querySelector('.panel-main');
 
     // Upper section
@@ -1598,10 +1618,18 @@ let currentTab = "entry";
 
 // currentTab is synchronized via tab click handlers.
 
+export function refreshWordPanelLanguage() {
+    if (isPanelVisible) switchTab(currentTab);
+}
+
 function switchTab(tabName) {
+    prepareActiveTabFonts(tabName);
     const entryPanel = queryFloating('.panel-entry');
     const commentPanel = queryFloating('.panel-comment');
-    
+    const contentKey = `${normalizeLang(state.currentLang)}:${state.focusedNodeId}`;
+    if (tabName === "comment" && renderedCommentKey !== contentKey) renderCommentSection();
+    if (tabName === "entry" && renderedEntryKey !== contentKey) renderPanelSections();
+
     // Update active state on tab buttons.
     const allTabs = queryAllFloating('.panel-tabs button');
     allTabs.forEach(btn => {
@@ -2138,25 +2166,20 @@ const imageDiv = document.getElementById("image");
 // Click "Comment".
 commentDiv.addEventListener("click", (e) => {
     e.stopPropagation();
-    showFloatingPanel();
-    renderCommentSection();
-    switchTab("comment");
+    showFloatingPanel("comment");
     scrollToTop("comment");
 });
 
 // Click "Related works / Proposers".
 proposerDiv.addEventListener("click", (e) => {
     e.stopPropagation();
-    showFloatingPanel();
-    updateTabContent("proposers");
+    showFloatingPanel().then(() => updateTabContent("proposers"));
 });
 
 // Click "Image".
 imageDiv.addEventListener("click", (e) => {
     e.stopPropagation();
-    showFloatingPanel();
-    switchTab("entry");
-    updateTabContent("source");
+    showFloatingPanel().then(() => updateTabContent("source"));
 });
 
 // Enable edge click to switch between entry/comment panels.

@@ -27,6 +27,7 @@ import { logEvent, startWordView, endWordView } from "/analytics.js";
 import { getDisplayOriText } from "./oriDisplay.js";
 
 // �?menu.js 文件顶部�?import 部分添加
+import { prepareFontRegion } from "./fontLoading.js";
 import { showAboutPanel } from "./aboutPanel.js";
 
 function normalizeLang(code) {
@@ -484,6 +485,7 @@ function displaySearchResults(words) {
     const lang = normalizeLang(document.documentElement.lang || "zh");
     if (!resultsContainer) return;
     
+    prepareFontRegion(resultsContainer, ["search", "world-shared"]);
     resultsContainer.classList.remove('hidden');
     if (words.length === 0) {
         resultsContainer.innerHTML = '<div class="search-no-results">No results found</div>';

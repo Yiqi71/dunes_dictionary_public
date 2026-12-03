@@ -3,6 +3,7 @@ import { state } from "./state.js";
 import { draw, getMobileFocusedNodeAnchor, updateWordNodeTransforms } from "./uni-canvas.js";
 import { updateScaleForNodes } from "./zoom.js";
 import { updateRelations } from "./relationManager.js";
+import { prefetchFocusedWord, prefetchFonts, prepareFontRegion, prioritizeFonts, wordFontKey } from "./fontLoading.js";
 import { renderPanelSections , showFloatingPanel, scrollToTop, resetFloatingPanelState } from "./detail.js";
 import { moveIndicator } from "./menu.js";
 import { getDisplayOriText } from "./oriDisplay.js";
@@ -373,6 +374,9 @@ export function zoomToWord(id, newScale, options = {}) {
         n.classList.remove(PENDING_FOCUS_CLASS);
     });
     node.classList.add(PENDING_FOCUS_CLASS);
+    if (newScale >= state.scaleThreshold) {
+        prioritizeFonts([wordFontKey("preview", state.currentLang, id)]).catch(() => {});
+    }
 
     const {
         animated = false,
@@ -587,6 +591,10 @@ export function updateWordFocus(targetNodeId = null) {
             focusedWord = closestWord;
             state.focusedNodeId = closestWord.id;
             emitWordFocusChange(closestWord.id);
+            prefetchFocusedWord(state.currentLang, closestWord.id);
+            if (isMobileLayout()) {
+                prefetchFonts([wordFontKey("echoes", state.currentLang, closestWord.id)]);
+            }
             setMenuCompact(true);
             if (lastFocusedNodeId !== closestWord.id) {
                 resetFloatingPanelState();
@@ -643,6 +651,7 @@ export function updateWordDetails(options = {}) {
 
     // 显示details
     const detailDiv = document.getElementById("word-details");
+    const fontReady = prepareFontRegion(detailDiv, [wordFontKey("preview", lang, wordId), "shell", "world-shared", ...(lang === "zh" ? ["world-zh"] : [])]);
     if (reveal) {
         detailDiv.classList.remove('hidden');
         fadeInDetailsAfterTransition();
@@ -757,6 +766,7 @@ export function updateWordDetails(options = {}) {
     }
 
     return Promise.all([
+        fontReady,
         waitForImageSettle(imageEl),
         waitForImageSettle(proposerImg)
     ]);

@@ -23,7 +23,7 @@ if (root && indicator && text) {
         ]);
     };
 
-    const waitForStylesAndFonts = async () => {
+    const waitForStyles = async () => {
         const styleLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
         const styleTasks = styleLinks.map((link) => new Promise((resolve) => {
             if (link.sheet) {
@@ -39,14 +39,6 @@ if (root && indicator && text) {
             await withTimeout(Promise.all(styleTasks), 3500);
         }
 
-        if (document.fonts && document.fonts.ready) {
-            try {
-                await withTimeout(document.fonts.ready, 3500);
-            } catch (_) {
-                // ignore
-            }
-        }
-
         await new Promise((resolve) => {
             window.requestAnimationFrame(() => {
                 window.requestAnimationFrame(resolve);
@@ -59,6 +51,7 @@ if (root && indicator && text) {
         done = true;
         if (body) body.classList.remove("boot-pending");
         root.classList.add("is-fading");
+        window.dispatchEvent(new Event("dunes:first-screen"));
         window.setTimeout(() => {
             root.remove();
         }, 520);
@@ -93,7 +86,7 @@ if (root && indicator && text) {
     window.setTimeout(() => apply(14, "Initializing"), 120);
     window.setTimeout(() => apply(24, "Preparing"), 800);
 
-    waitForStylesAndFonts().then(() => {
+    waitForStyles().then(() => {
         stylesDone = true;
         maybeFinishBoot();
     });

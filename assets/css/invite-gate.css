@@ -43,7 +43,7 @@
     background: #fffaf1;
     padding: 28px;
     color: #43403B;
-    font-family: "ChillDINGothic Condensed", "Microsoft YaHei", sans-serif;
+    font-family: var(--dd-condensed, "Dunes Unloaded"), "Microsoft YaHei", sans-serif;
     opacity: 1;
     transform: translateY(0) scale(1);
     transition: opacity 320ms ease, transform 320ms ease;
@@ -56,7 +56,7 @@
 .invite-card input,
 .invite-card button,
 .invite-success-title {
-    font-family: "ChillDINGothic Condensed", "Microsoft YaHei", sans-serif;
+    font-family: var(--dd-condensed, "Dunes Unloaded"), "Microsoft YaHei", sans-serif;
 }
 
 #invite-gate *,
@@ -106,7 +106,7 @@
     outline: none;
     appearance: none;
     -webkit-appearance: none;
-    font-family: "ChillDINGothic Condensed", "Microsoft YaHei", sans-serif;
+    font-family: var(--dd-condensed, "Dunes Unloaded"), "Microsoft YaHei", sans-serif;
 }
 
 #invite-input:focus {
@@ -169,7 +169,7 @@
     letter-spacing: -1.287px;
     line-height: 1.2;
     font-weight: 600;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     padding: 0 20px;
 }
 
@@ -178,7 +178,7 @@
 }
 
 html:lang(en) #invite-gate.is-success .invite-success-title {
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     letter-spacing: -0.2px;
     font-weight: 400;
 }

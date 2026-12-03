@@ -37,7 +37,7 @@ body[data-scale="5"] .word-node .terms {
 
 body[data-scale="5"] .word-node .terms .term-main {
     color: #43403B;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: calc(42.911px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 600;
@@ -46,7 +46,7 @@ body[data-scale="5"] .word-node .terms .term-main {
 
 body[data-scale="5"] .word-node .terms .term-ori {
     color: #43403B;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: calc(61.06px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 400;
@@ -54,7 +54,7 @@ body[data-scale="5"] .word-node .terms .term-ori {
 
 html:lang(en) body[data-scale="5"] .word-node .terms .term-main {
     color: #43403B;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: calc(61.06px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 400;
@@ -68,7 +68,7 @@ html:lang(en) .word-node .terms .term-ori {
 body[data-scale="5"] .detail-title {
     margin: calc(24px * var(--word-node-scale-factor));
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: calc(16px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 600;
@@ -117,7 +117,7 @@ body[data-scale="5"] .word-node .detail-title::before {
     transform: translateX(-50%);
     color: #43403B;
     text-align: center;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 13.778px;
     font-style: normal;
     font-weight: 500;

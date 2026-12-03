@@ -20,7 +20,7 @@ body {
     height: var(--app-vh);
     background: #1E1C16;
     color: #43403B;
-    font-family: "ChillDIN", "Barlow Condensed", "ChillDINGothic";
+    font-family: var(--dd-chill, "Dunes Unloaded"), var(--dd-barlow, "Dunes Unloaded"), var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     transition: opacity 0.8s, transform 0.8s;
 }
 
@@ -82,7 +82,7 @@ body.boot-ready #app-root {
     margin-top: 18px;
     color: rgba(57, 47, 23, 0.82);
     text-align: left;
-    font-family: "Barlow Condensed", "ChillDIN", sans-serif;
+    font-family: var(--dd-barlow, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 12px;
     letter-spacing: 0.4px;
 }
@@ -101,13 +101,13 @@ img {
 /* 文本样式 */
 p,
 h3 {
-    font-family: "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
 }
 
 h1.Chinese {
     color: #43403B;
     text-align: center;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 42px;
     font-weight: 700;
 }
@@ -115,7 +115,7 @@ h1.Chinese {
 h1.English {
     color: #43403B;
     text-align: center;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 42px;
 }
 
@@ -196,7 +196,7 @@ h1.English {
     border-radius: 999px;
     background: #F9D67A;
     color: #111;
-    font-family: "ChillDIN", "Barlow Condensed", sans-serif;
+    font-family: var(--dd-chill, "Dunes Unloaded"), var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 13px;
     font-weight: 500;
     line-height: 1;
@@ -296,7 +296,7 @@ h1.English {
 
 .term-main {
     color: #43403B;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-weight: 600;
     margin: 0;
     padding: 0;
@@ -304,12 +304,12 @@ h1.English {
 }
 
 html:lang(en) .word-node .terms .term-main {
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), var(--dd-barlow, "Dunes Unloaded"), sans-serif;
 }
 
 .term-ori {
     color: #43403B;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-weight: 400;
     margin: 0;
     padding: 0;
@@ -367,7 +367,7 @@ html:lang(en) .word-node .terms .term-main {
 
 .detail-title {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -435,7 +435,7 @@ html:lang(en) .word-node .terms .term-main {
 
 #term h1 {
     margin: 0;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-weight: 600;
     font-size: 42px;
     letter-spacing: -3%;
@@ -445,7 +445,7 @@ html:lang(en) .word-node .terms .term-main {
     margin: 0;
     padding: 0;
     color: #43403B;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 42.911px;
     font-style: normal;
     font-weight: 600;
@@ -457,7 +457,7 @@ html:lang(en) .word-node .terms .term-main {
     margin: 0;
     padding: 0;
     color: #43403B;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 61.06px;
     font-style: normal;
     font-weight: 400;
@@ -542,7 +542,7 @@ html:lang(en) .word-node .terms .term-main {
 #proposer .proposer-text .proposer-primary {
     color: var(--proposer-name-color);
     margin: 0;
-    font-family: ChillDINGothic Condensed;
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 24px;
     font-style: normal;
     font-weight: 600;
@@ -552,7 +552,7 @@ html:lang(en) .word-node .terms .term-main {
 html:lang(en) #proposer .proposer-text .proposer-primary {
     color: var(--proposer-name-color);
     text-align: center;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 39.48px;
     font-style: normal;
     font-weight: 400;
@@ -564,7 +564,7 @@ html:lang(en) #proposer .proposer-text .proposer-primary {
 #proposer .proposer-ori {
     color: var(--proposer-name-color);
     text-align: center;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 21.933px;
     font-style: normal;
     font-weight: 400;
@@ -587,7 +587,7 @@ html:lang(en) #proposer .proposer-ori {
 
 #comment h3 {
     color: #43403B;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 28.834px;
     font-style: normal;
     font-weight: 600;
@@ -599,7 +599,7 @@ html:lang(en) #proposer .proposer-ori {
 #comment p {
     color: #43403B;
     text-align: right;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 17.3px;
     font-style: normal;
     font-weight: 700;
@@ -607,7 +607,7 @@ html:lang(en) #proposer .proposer-ori {
 
 #comment .comment-abs-content {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 24px;
     font-style: normal;
     font-weight: 500;

@@ -113,3 +113,12 @@ curl "http://<API_SERVER_IP>:3000/events?limit=5"
 This system runs a persistent backend API on ECS (managed by pm2),
 allowing public user interactions to be logged in real time and
 visualized through an admin dashboard deployed on Vercel.
+
+## Rebuild test-site font subsets
+
+After editing dictionary content, the devlog, or visible UI copy, regenerate the font manifest and WOFF2 files before deploying this branch. Deploy the fonts and content from the same revision.
+
+```sh
+python3 -m pip install 'fonttools[woff]'
+python3 scripts/build-font-subsets.py
+```

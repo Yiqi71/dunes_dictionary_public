@@ -1,3 +1,4 @@
+import { panelFontKeys, prefetchFonts, prepareFontRegion } from "./fontLoading.js";
 import {
     state
 } from "./state.js";
@@ -63,10 +64,19 @@ function normalizeDevlogPayload(payload) {
     return { logs: [] };
 }
 
-function loadDevlogData() {
+let devlogPrefetchTimer;
+function scheduleDevlogPrefetch() {
+    if (devlogLoaded || devlogLoading || devlogPrefetchTimer) return;
+    devlogPrefetchTimer = window.setTimeout(() => {
+        devlogPrefetchTimer = null;
+        if (isAboutVisible && aboutCurrentTab === "about") loadDevlogData("low");
+    }, 600);
+}
+
+function loadDevlogData(priority = "high") {
     if (devlogLoaded) return Promise.resolve(devlogData);
     if (devlogLoading) return devlogLoading;
-    devlogLoading = fetch(DEVLOG_URL)
+    devlogLoading = fetch(DEVLOG_URL, { priority })
         .then((response) => {
             if (!response.ok) {
                 throw new Error("Failed to load devlog.");
@@ -322,9 +332,21 @@ function initAboutTabs() {
 }
 
 function switchAboutTab(tabName) {
+    const lang = normalizeLang(state.currentLang);
     const aboutPanel = queryAbout('.panel-entry');
     const devlogPanel = queryAbout('.panel-comment');
     if (!aboutPanel || !devlogPanel) return;
+
+    if (tabName === "devlog") {
+        prepareFontRegion(devlogPanel, panelFontKeys("devlog", lang));
+        loadDevlogData().then(() => {
+            if (isAboutVisible && aboutCurrentTab === "devlog") renderAboutContent();
+        });
+    } else {
+        prepareFontRegion(aboutPanel, panelFontKeys("about", lang));
+        prefetchFonts(panelFontKeys("devlog", lang));
+        scheduleDevlogPrefetch();
+    }
 
     const allTabs = queryAllAbout('.panel-tabs button');
     allTabs.forEach(btn => {
@@ -478,20 +500,21 @@ function initAboutPanelClickHandlers() {
     }
 }
 
+export function refreshAboutPanelLanguage() {
+    if (!isAboutVisible) return;
+    switchAboutTab(aboutCurrentTab);
+    renderAboutContent();
+}
+
 export function showAboutPanel() {
     const panel = getAboutPanel();
     if (!panel) return;
+    switchAboutTab("about");
     panel.classList.remove('hidden');
     isAboutVisible = true;
     document.dispatchEvent(new CustomEvent('about-panel:show'));
 
     renderAboutContent();
-    loadDevlogData().then(() => {
-        if (isAboutVisible) {
-            renderAboutContent();
-        }
-    });
-    switchAboutTab("about");
 
     const view = document.getElementById("universe-view");
     view.style.left = "-18vw";

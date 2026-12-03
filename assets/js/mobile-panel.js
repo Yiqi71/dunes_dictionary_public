@@ -93,17 +93,19 @@ function scrollEntryToSection(sectionId) {
 }
 
 function openEntrySection(sectionId = null) {
-    showFloatingPanel();
+    const ready = showFloatingPanel();
     forceMobilePanelLayout();
     ensureMobileCloseButton(getFloatingPanel(), hideFloatingPanel);
     activateTab("entry");
     if (sectionId) {
-        requestAnimationFrame(() => scrollEntryToSection(sectionId));
+        ready.then(() => requestAnimationFrame(() => {
+            if (getFloatingPanel()?.querySelector(".panel-entry.active")) scrollEntryToSection(sectionId);
+        }));
     }
 }
 
 function openCommentPanel() {
-    showFloatingPanel();
+    showFloatingPanel("comment");
     forceMobilePanelLayout();
     ensureMobileCloseButton(getFloatingPanel(), hideFloatingPanel);
     activateTab("comment");

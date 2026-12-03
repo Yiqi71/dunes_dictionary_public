@@ -1,9 +1,10 @@
 // Imports
+import { applyFontGroups, enableFontPrefetch, prefetchFocusedWord, prefetchFonts, prioritizeFonts, waitForFontGroups, wordFontKey } from "./fontLoading.js";
 import { state } from "./state.js";
 import { updateWordNodeTransforms, handleZoomWheel } from "./uni-canvas.js";
 import { country_bounding_boxes } from "./countryBoundingBoxes.js";
 import { resolveCountryCode } from "./countryMapping.js";
-import { renderPanelSections, showFloatingPanel } from "./detail.js";
+import { refreshWordPanelLanguage, renderPanelSections, showFloatingPanel } from "./detail.js";
 import {updateRelations} from "./relationManager.js";
 import {
     zoomToWord,
@@ -21,6 +22,7 @@ import {
 import { logEvent, startWordView, endWordView } from "/analytics.js";
 import { getWordColor } from "./wordColor.js";
 import { isMobileLayout } from "./device.js";
+import { refreshAboutPanelLanguage } from "./aboutPanel.js";
 
 const BOOT_PROGRESS_EVENT = "dunes:boot-progress";
 const ENTRY_READY_EVENT = "dunes:entry-ready";
@@ -63,6 +65,10 @@ async function tryRunEntryFlow() {
     entryFlowStarted = true;
 
     const targetId = state.focusedNodeId;
+    if (targetId != null) {
+        prioritizeFonts([wordFontKey("preview", state.currentLang, targetId)]).catch(() => {});
+        prefetchFocusedWord(state.currentLang, targetId);
+    }
     setBootProgress(100, "Loaded");
     await wait(620);
     if (targetId !== null && targetId !== undefined) {
@@ -238,10 +244,23 @@ function updateTabLabels() {
         }
     });
 }
-langBtn.addEventListener("click", () => {
+const worldFontKeys = lang => ["shell", "world-shared", ...(lang === "zh" ? ["world-zh"] : [])];
+const initialFontLoad = waitForFontGroups(worldFontKeys(resolveInitialLang(parseRouteState().routeLang)), 750);
+let switchingLanguage = false;
+
+window.addEventListener("dunes:first-screen", () => {
+    enableFontPrefetch();
+    prefetchFonts(["search", "world-zh", `about-${state.currentLang}`]);
+}, { once: true });
+
+langBtn.addEventListener("click", async () => {
+    if (switchingLanguage) return;
+    switchingLanguage = true;
     const html = document.documentElement; 
     const prevLang = normalizeLang(html.lang || state.currentLang);
     const nextLang = prevLang === "en" ? "zh" : "en";
+    const loaded = await waitForFontGroups(worldFontKeys(nextLang));
+    applyFontGroups(html, loaded);
     html.lang = nextLang;
     state.currentLang = nextLang;
     langBtn.textContent = nextLang;
@@ -276,13 +295,11 @@ langBtn.addEventListener("click", () => {
     updateTabLabels();
 
 
-    if(state.focusedNodeId) {
-        updateWordFocus();
-        renderPanelSections();
-    }else{
-        updateWordFocus();
-    }
+    updateWordFocus(state.focusedNodeId);
+    refreshWordPanelLanguage();
+    refreshAboutPanelLanguage();
     syncRouteFromState({ replace: true });
+    switchingLanguage = false;
 });
 
 // Color and date helpers
@@ -756,7 +773,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             return response.json();
         })
-        .then(data => {
+        .then(async data => {
+            applyFontGroups(document.documentElement, await initialFontLoad);
             setBootProgress(72, "Rendering words...");
             window.allWords = data.words;
             if (typeof window.__DD_BOOT_DEBUG_REPORT__ === "function") {

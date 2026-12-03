@@ -1,6 +1,6 @@
 #upper-menu .Chinese {
     color: #FAF4E5;
-    font-family: "ChillDINGothic Regular";
+    font-family: var(--dd-logo, "Dunes Unloaded"), sans-serif;
     font-size: 29.538px;
     font-style: normal;
     font-weight: 600;
@@ -12,7 +12,7 @@
 
 #upper-menu .English {
     color: #FAF4E5;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 21.846px;
     font-style: normal;
     font-weight: 600;
@@ -22,7 +22,7 @@
 
 #upper-menu p {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
@@ -250,7 +250,7 @@
     outline: none;
     background: transparent;
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: system-ui, sans-serif;
     font-size: 18px;
     opacity: 0;
     width: 0;
@@ -363,7 +363,7 @@
 
 .menu-search-results .search-result-term {
     color: #43403B;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 18px;
     font-weight: 600;
 }
@@ -371,14 +371,14 @@
 .menu-search-results .search-result-original,
 .menu-search-results .search-result-definition {
     color: #544011;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
 }
 
 .menu-search-results .search-no-results {
     padding: 12px 14px;
     color: #544011;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
 }
 
@@ -475,7 +475,7 @@
     transform: translateX(-50%);
     color: #43403B;
     text-align: center;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 13.778px;
     font-style: normal;
     font-weight: 500;
