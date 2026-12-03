@@ -382,6 +382,10 @@ html:lang(en) .word-node .terms .term-main {
     position: relative;
 }
 
+.word-node .detail-title {
+    font-family: var(--dd-home-barlow-600, "Dunes Unloaded"), sans-serif;
+}
+
 .detail-title::before {
     content: '';
     width: 10px;

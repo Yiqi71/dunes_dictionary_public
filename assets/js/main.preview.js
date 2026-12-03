@@ -1,5 +1,5 @@
 // Imports
-import { applyFontGroups, enableFontPrefetch, prefetchFocusedWord, prefetchFonts, prioritizeFonts, waitForFontGroups, wordFontKey } from "./fontLoading.js";
+import { applyFontGroups, enableFontPrefetch, prefetchFocusedWord, prefetchFonts, prioritizeFonts, startHomeFont, waitForHomeFont, wordFontKey } from "./fontLoading.js";
 import { state } from "./state.js";
 import { updateWordNodeTransforms, handleZoomWheel } from "./uni-canvas.js";
 import { country_bounding_boxes } from "./countryBoundingBoxes.js";
@@ -244,9 +244,26 @@ function updateTabLabels() {
         }
     });
 }
-const worldFontKeys = lang => ["shell", "world-shared", ...(lang === "zh" ? ["world-zh"] : [])];
-const initialFontLoad = waitForFontGroups(worldFontKeys(resolveInitialLang(parseRouteState().routeLang)), 750);
+const initialPageLanguage = resolveInitialLang(parseRouteState().routeLang);
+const homeStint = startHomeFont("world-shared", "stint", 400, initialPageLanguage === "en" ? "high" : "low");
+let chineseTitle = initialPageLanguage === "zh"
+    ? startHomeFont("world-zh", "chill", 575, "high")
+    : null;
+const homeLogo = startHomeFont("shell", "logo", 400);
+const homeTabLabels = startHomeFont("shell", "chill", 575);
+const homeBarlow = startHomeFont("world-shared", "barlow", 400);
+const homeBarlowMedium = startHomeFont("world-shared", "barlow", 500);
+const homeBarlowSemiBold = startHomeFont("world-shared", "barlow", 600);
+let visibleHomeFonts;
 let switchingLanguage = false;
+
+async function chooseWordCloudFonts(lang) {
+    if (lang === "en") {
+        return { stint: await waitForHomeFont(homeStint) };
+    }
+    chineseTitle ??= startHomeFont("world-zh", "chill", 575, "high");
+    return { chill: await waitForHomeFont(chineseTitle), stint: homeStint.ready };
+}
 
 window.addEventListener("dunes:first-screen", () => {
     enableFontPrefetch();
@@ -254,13 +271,13 @@ window.addEventListener("dunes:first-screen", () => {
 }, { once: true });
 
 langBtn.addEventListener("click", async () => {
-    if (switchingLanguage) return;
+    if (switchingLanguage || !visibleHomeFonts) return;
     switchingLanguage = true;
     const html = document.documentElement; 
     const prevLang = normalizeLang(html.lang || state.currentLang);
     const nextLang = prevLang === "en" ? "zh" : "en";
-    const loaded = await waitForFontGroups(worldFontKeys(nextLang));
-    applyFontGroups(html, loaded);
+    const fonts = await chooseWordCloudFonts(nextLang);
+    applyFontGroups(html, [fonts, visibleHomeFonts]);
     html.lang = nextLang;
     state.currentLang = nextLang;
     langBtn.textContent = nextLang;
@@ -759,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStartTs = Date.now();
     logEvent("session_start", {});
     const routeState = parseRouteState(window.location.pathname);
-    const initialLang = resolveInitialLang(routeState.routeLang);
+    const initialLang = initialPageLanguage;
     document.documentElement.lang = initialLang;
     state.currentLang = initialLang;
     langBtn.textContent = initialLang;
@@ -774,7 +791,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return response.json();
         })
         .then(async data => {
-            applyFontGroups(document.documentElement, await initialFontLoad);
+            const wordFonts = await chooseWordCloudFonts(initialLang);
+            visibleHomeFonts = {
+                logo: homeLogo.ready,
+                chill: homeTabLabels.ready,
+                barlow: homeBarlow.ready,
+                "home-barlow-500": homeBarlowMedium.ready,
+                "home-barlow-600": homeBarlowSemiBold.ready,
+            };
+            applyFontGroups(document.documentElement, [wordFonts, visibleHomeFonts]);
             setBootProgress(72, "Rendering words...");
             window.allWords = data.words;
             if (typeof window.__DD_BOOT_DEBUG_REPORT__ === "function") {

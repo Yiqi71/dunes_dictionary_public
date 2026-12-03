@@ -68,7 +68,7 @@ html:lang(en) .word-node .terms .term-ori {
 body[data-scale="5"] .detail-title {
     margin: calc(24px * var(--word-node-scale-factor));
     color: #43403B;
-    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
+    font-family: var(--dd-home-barlow-600, "Dunes Unloaded"), sans-serif;
     font-size: calc(16px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 600;
@@ -117,7 +117,7 @@ body[data-scale="5"] .word-node .detail-title::before {
     transform: translateX(-50%);
     color: #43403B;
     text-align: center;
-    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
+    font-family: var(--dd-home-barlow-500, "Dunes Unloaded"), sans-serif;
     font-size: 13.778px;
     font-style: normal;
     font-weight: 500;

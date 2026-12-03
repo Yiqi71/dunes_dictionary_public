@@ -1,5 +1,5 @@
 const FONT_PATH = "/assets/fonts/subsets/";
-const FAMILY_KEYS = ["logo", "chill", "condensed", "barlow", "stint"];
+const FAMILY_KEYS = ["logo", "chill", "condensed", "barlow", "stint", "home-barlow-500", "home-barlow-600"];
 const groups = new Map();
 const files = new Map();
 const regions = new WeakMap();
@@ -119,13 +119,37 @@ export function applyFontGroups(root, loaded = []) {
     });
 }
 
-export function waitForFontGroups(keys, timeout = 550) {
-    const request = prioritizeFonts(keys);
+function waitForFonts(request, timeout, fallback) {
     let timer;
     return Promise.race([
-        request.catch(() => []),
-        new Promise(resolve => { timer = window.setTimeout(() => resolve([]), timeout); })
+        request.catch(() => fallback),
+        new Promise(resolve => { timer = window.setTimeout(() => resolve(fallback), timeout); })
     ]).finally(() => window.clearTimeout(timer));
+}
+
+export function waitForFontGroups(keys, timeout = 550) {
+    return waitForFonts(prioritizeFonts(keys), timeout, []);
+}
+
+export function startHomeFont(group, family, weight, priority = "low") {
+    const selection = { ready: undefined };
+    selection.request = getManifest().then(async entries => {
+        const entry = entries[group]?.find(([, name, size]) => name === family && size === weight);
+        if (!entry) return undefined;
+
+        // Weight-specific names keep later downloads from changing a visible face.
+        const alias = `Dunes-home-${group}-${family}-${weight}`;
+        const data = await downloadFont(entry[0], priority);
+        const face = await new FontFace(alias, data, { weight: String(weight) }).load();
+        document.fonts.add(face);
+        selection.ready = alias;
+        return alias;
+    }).catch(() => undefined);
+    return selection;
+}
+
+export function waitForHomeFont(selection, timeout = 350) {
+    return waitForFonts(selection.request, timeout, undefined);
 }
 
 export function prepareFontRegion(root, keys) {

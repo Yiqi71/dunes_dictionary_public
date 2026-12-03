@@ -12,7 +12,7 @@
 
 #upper-menu .English {
     color: #FAF4E5;
-    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
+    font-family: var(--dd-home-barlow-600, "Dunes Unloaded"), sans-serif;
     font-size: 21.846px;
     font-style: normal;
     font-weight: 600;
@@ -22,7 +22,7 @@
 
 #upper-menu p {
     color: #43403B;
-    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
+    font-family: var(--dd-home-barlow-500, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
@@ -475,7 +475,7 @@
     transform: translateX(-50%);
     color: #43403B;
     text-align: center;
-    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
+    font-family: var(--dd-home-barlow-500, "Dunes Unloaded"), sans-serif;
     font-size: 13.778px;
     font-style: normal;
     font-weight: 500;
