@@ -245,7 +245,7 @@ function updateTabLabels() {
     });
 }
 const initialPageLanguage = resolveInitialLang(parseRouteState().routeLang);
-const homeStint = startHomeFont("world-shared", "stint", 400, initialPageLanguage === "en" ? "high" : "low");
+const homeStint = startHomeFont("world-shared", "stint", 400, "high");
 let chineseTitle = initialPageLanguage === "zh"
     ? startHomeFont("world-zh", "chill", 575, "high")
     : null;
@@ -262,7 +262,11 @@ async function chooseWordCloudFonts(lang) {
         return { stint: await waitForHomeFont(homeStint) };
     }
     chineseTitle ??= startHomeFont("world-zh", "chill", 575, "high");
-    return { chill: await waitForHomeFont(chineseTitle), stint: homeStint.ready };
+    const [chill, stint] = await Promise.all([
+        waitForHomeFont(chineseTitle),
+        waitForHomeFont(homeStint),
+    ]);
+    return { chill, stint };
 }
 
 window.addEventListener("dunes:first-screen", () => {
