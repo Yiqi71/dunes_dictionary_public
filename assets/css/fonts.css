@@ -1,7 +1,8 @@
 /* FontFace objects are loaded by fontLoading.js only for the active region. */
 .font-region-pending > .panel-main,
 .font-region-pending#search-results,
-.font-region-pending#word-details {
+.font-region-pending#word-details,
+.font-region-pending#side-menu {
     visibility: hidden;
 }
 

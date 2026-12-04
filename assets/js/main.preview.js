@@ -254,8 +254,25 @@ const homeTabLabels = startHomeFont("shell", "chill", 575);
 const homeBarlow = startHomeFont("world-shared", "barlow", 400);
 const homeBarlowMedium = startHomeFont("world-shared", "barlow", 500);
 const homeBarlowSemiBold = startHomeFont("world-shared", "barlow", 600);
+const homeMenu = document.getElementById("side-menu");
+homeMenu.classList.add("font-region-pending");
 let visibleHomeFonts;
 let switchingLanguage = false;
+
+async function prepareHomeMenuFonts() {
+    const [logo, medium, semiBold] = await Promise.all([
+        waitForHomeFont(homeLogo, 550),
+        waitForHomeFont(homeBarlowMedium, 550),
+        waitForHomeFont(homeBarlowSemiBold, 550),
+    ]);
+
+    applyFontGroups(homeMenu, [{
+        logo,
+        "home-barlow-500": medium,
+        "home-barlow-600": semiBold,
+    }]);
+    homeMenu.classList.remove("font-region-pending");
+}
 
 async function chooseWordCloudFonts(lang) {
     if (lang === "en") {
@@ -787,20 +804,21 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTabLabels();
     logEvent("page_loaded", { lang: initialLang });
     setBootProgress(42, "Loading data...");
-    fetch('/content/data.json')
+    const dataRequest = fetch('/content/data.json')
         .then(response => {
             if (!response.ok) {
                 throw new Error('网络响应不正常');
             }
             return response.json();
-        })
+        });
+
+    dataRequest.then(prepareHomeMenuFonts, prepareHomeMenuFonts);
+    dataRequest
         .then(async data => {
             const wordFonts = await chooseWordCloudFonts(initialLang);
             visibleHomeFonts = {
-                logo: homeLogo.ready,
                 chill: homeTabLabels.ready,
                 barlow: homeBarlow.ready,
-                "home-barlow-500": homeBarlowMedium.ready,
                 "home-barlow-600": homeBarlowSemiBold.ready,
             };
             applyFontGroups(document.documentElement, [wordFonts, visibleHomeFonts]);
