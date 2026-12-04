@@ -1,5 +1,6 @@
 const FONT_PATH = "/assets/fonts/subsets/";
-const FAMILY_KEYS = ["logo", "chill", "condensed", "barlow", "stint", "home-barlow-500", "home-barlow-600"];
+const FONT_REVEAL_TIMEOUT = 2000;
+const FAMILY_KEYS = ["logo", "chill", "condensed", "barlow", "stint", "preview-label", "home-barlow-500", "home-barlow-600"];
 const groups = new Map();
 const files = new Map();
 const regions = new WeakMap();
@@ -38,13 +39,20 @@ function takeGroup(key, priority) {
     const request = getManifest().then(async entries => {
         if (!entries[key]) return {};
         const names = {};
-        const faces = await Promise.all(entries[key].map(async ([file, family, weight]) => {
+        const outcomes = await Promise.allSettled(entries[key].map(async ([file, family, weight]) => {
             const name = `Dunes-${key}-${family}`;
-            names[family] = name;
             const data = await downloadFont(file, priority);
-            return new FontFace(name, data, { weight: String(weight) }).load();
+            const face = await new FontFace(name, data, { weight: String(weight) }).load();
+            document.fonts.add(face);
+            return [family, name];
         }));
-        faces.forEach(face => document.fonts.add(face));
+        for (const outcome of outcomes) {
+            if (outcome.status === "fulfilled") {
+                const [family, name] = outcome.value;
+                names[family] = name;
+            }
+        }
+        if (outcomes.some(outcome => outcome.status === "rejected")) groups.delete(key);
         return names;
     }).catch(error => {
         groups.delete(key);
@@ -94,10 +102,11 @@ export function enableFontPrefetch() {
     scheduleBackground();
 }
 
-export function prioritizeFonts(keys) {
-    const request = Promise.all(keys.map(key => {
+export function prioritizeFonts(keys, onGroupReady) {
+    const request = Promise.all(keys.map((key, index) => {
         background.delete(key);
-        return takeGroup(key, "high");
+        const group = takeGroup(key, "high");
+        return onGroupReady ? group.then(fonts => onGroupReady(fonts, index), () => {}) : group;
     }));
     foreground.add(request);
     const done = () => {
@@ -127,29 +136,24 @@ function waitForFonts(request, timeout, fallback) {
     ]).finally(() => window.clearTimeout(timer));
 }
 
-export function waitForFontGroups(keys, timeout = 550) {
-    return waitForFonts(prioritizeFonts(keys), timeout, []);
-}
-
 export function startHomeFont(group, family, weight, priority = "low") {
-    const selection = { ready: undefined };
-    selection.request = getManifest().then(async entries => {
+    const name = `Dunes-home-${group}-${family}-${weight}`;
+    const request = getManifest().then(async entries => {
         const entry = entries[group]?.find(([, name, size]) => name === family && size === weight);
-        if (!entry) return undefined;
+        if (!entry) return;
 
-        // Weight-specific names keep later downloads from changing a visible face.
-        const alias = `Dunes-home-${group}-${family}-${weight}`;
         const data = await downloadFont(entry[0], priority);
-        const face = await new FontFace(alias, data, { weight: String(weight) }).load();
+        const face = await new FontFace(name, data, { weight: String(weight), display: "swap" }).load();
         document.fonts.add(face);
-        selection.ready = alias;
-        return alias;
-    }).catch(() => undefined);
-    return selection;
+    }).catch(() => {});
+
+    return { name, request };
 }
 
-export function waitForHomeFont(selection, timeout = 350) {
-    return waitForFonts(selection.request, timeout, undefined);
+export async function waitForHomeFont(selection, timeout = FONT_REVEAL_TIMEOUT) {
+    await waitForFonts(selection.request, timeout, undefined);
+    // Keep the custom face in the stack even after the deadline so a slow download can recover.
+    return selection.name;
 }
 
 export function prepareFontRegion(root, keys) {
@@ -160,13 +164,27 @@ export function prepareFontRegion(root, keys) {
 
     root.classList.add("font-region-pending");
     const pending = { signature };
-    pending.promise = waitForFontGroups(keys).then(loaded => {
+    regions.set(root, pending);
+    const loaded = [];
+    let revealed = false;
+    const request = prioritizeFonts(keys, (fonts, index) => {
+        loaded[index] = fonts;
+        if (revealed && regions.get(root) === pending) {
+            applyFontGroups(root, loaded.filter(Boolean));
+        }
+    });
+    pending.promise = waitForFonts(request, FONT_REVEAL_TIMEOUT, undefined).then(() => {
         if (regions.get(root) !== pending) return;
-        applyFontGroups(root, loaded);
+        revealed = true;
+        applyFontGroups(root, loaded.filter(Boolean));
         root.classList.remove("font-region-pending");
     });
-    regions.set(root, pending);
     return pending.promise;
+}
+
+export function previewFontKeys(language, wordId) {
+    return ["preview-labels", wordFontKey("preview", language, wordId), "world-shared",
+        ...(language === "zh" ? ["world-zh"] : [])];
 }
 
 export function panelFontKeys(area, language, wordId) {

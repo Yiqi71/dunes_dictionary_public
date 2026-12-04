@@ -68,7 +68,6 @@ html:lang(en) .word-node .terms .term-ori {
 body[data-scale="5"] .detail-title {
     margin: calc(24px * var(--word-node-scale-factor));
     color: #43403B;
-    font-family: var(--dd-home-barlow-600, "Dunes Unloaded"), sans-serif;
     font-size: calc(16px * var(--word-node-scale-factor));
     font-style: normal;
     font-weight: 600;

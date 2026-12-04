@@ -22,6 +22,7 @@ FACES = {
     "medium": ("Chilldin/ChillDINGothic_Medium.otf", "chill", 575),
     "condensed": ("Chilldin/ChillDINGothic_ConRegular.otf", "condensed", 400),
     "condensed-bold": ("Chilldin/ChillDINGothic_ConSemiBold.otf", "condensed", 600),
+    "preview-label": ("Barlow_Condensed/BarlowCondensed-SemiBold.ttf", "preview-label", 600),
     "stint": ("Stint_Ultra_Condensed/StintUltraCondensed-Regular.ttf", "stint", 400),
     **{
         f"barlow-{weight}": (
@@ -118,6 +119,7 @@ def build():
     add("world-shared", stint=ASCII + titles["en"] + originals + presenter_names,
         **{"barlow-400": ASCII + originals, "barlow-500": "About Now0123456789.",
            "barlow-600": "Dunes Dictionary0123456789" + TABS + titles["en"]})
+    add("preview-labels", **{"preview-label": PREVIEW})
     add("world-zh", medium=titles["zh"] + PREVIEW + "未知单词")
     add("search", medium=titles["en"] + titles["zh"] + "未知单词Unknown Term",
         **{"barlow-400": "".join(chr(code) for code in coverage["barlow-400"])})

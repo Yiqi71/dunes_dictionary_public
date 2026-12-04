@@ -3,7 +3,7 @@ import { state } from "./state.js";
 import { draw, getMobileFocusedNodeAnchor, updateWordNodeTransforms } from "./uni-canvas.js";
 import { updateScaleForNodes } from "./zoom.js";
 import { updateRelations } from "./relationManager.js";
-import { prefetchFocusedWord, prefetchFonts, prepareFontRegion, prioritizeFonts, wordFontKey } from "./fontLoading.js";
+import { prefetchFocusedWord, prefetchFonts, prepareFontRegion, previewFontKeys, prioritizeFonts, wordFontKey } from "./fontLoading.js";
 import { renderPanelSections , showFloatingPanel, scrollToTop, resetFloatingPanelState } from "./detail.js";
 import { moveIndicator } from "./menu.js";
 import { getDisplayOriText } from "./oriDisplay.js";
@@ -375,7 +375,7 @@ export function zoomToWord(id, newScale, options = {}) {
     });
     node.classList.add(PENDING_FOCUS_CLASS);
     if (newScale >= state.scaleThreshold) {
-        prioritizeFonts([wordFontKey("preview", state.currentLang, id)]).catch(() => {});
+        prioritizeFonts(previewFontKeys(state.currentLang, id)).catch(() => {});
     }
 
     const {
@@ -651,7 +651,7 @@ export function updateWordDetails(options = {}) {
 
     // 显示details
     const detailDiv = document.getElementById("word-details");
-    const fontReady = prepareFontRegion(detailDiv, [wordFontKey("preview", lang, wordId), "shell", "world-shared", ...(lang === "zh" ? ["world-zh"] : [])]);
+    const fontReady = prepareFontRegion(detailDiv, previewFontKeys(lang, wordId));
     if (reveal) {
         detailDiv.classList.remove('hidden');
         fadeInDetailsAfterTransition();

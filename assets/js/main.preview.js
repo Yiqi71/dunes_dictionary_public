@@ -1,5 +1,5 @@
 // Imports
-import { applyFontGroups, enableFontPrefetch, prefetchFocusedWord, prefetchFonts, prioritizeFonts, startHomeFont, waitForHomeFont, wordFontKey } from "./fontLoading.js";
+import { applyFontGroups, enableFontPrefetch, prefetchFocusedWord, prefetchFonts, previewFontKeys, prioritizeFonts, startHomeFont, waitForHomeFont } from "./fontLoading.js";
 import { state } from "./state.js";
 import { updateWordNodeTransforms, handleZoomWheel } from "./uni-canvas.js";
 import { country_bounding_boxes } from "./countryBoundingBoxes.js";
@@ -66,7 +66,7 @@ async function tryRunEntryFlow() {
 
     const targetId = state.focusedNodeId;
     if (targetId != null) {
-        prioritizeFonts([wordFontKey("preview", state.currentLang, targetId)]).catch(() => {});
+        prioritizeFonts(previewFontKeys(state.currentLang, targetId)).catch(() => {});
         prefetchFocusedWord(state.currentLang, targetId);
     }
     setBootProgress(100, "Loaded");
@@ -261,9 +261,9 @@ let switchingLanguage = false;
 
 async function prepareHomeMenuFonts() {
     const [logo, medium, semiBold] = await Promise.all([
-        waitForHomeFont(homeLogo, 550),
-        waitForHomeFont(homeBarlowMedium, 550),
-        waitForHomeFont(homeBarlowSemiBold, 550),
+        waitForHomeFont(homeLogo),
+        waitForHomeFont(homeBarlowMedium),
+        waitForHomeFont(homeBarlowSemiBold),
     ]);
 
     applyFontGroups(homeMenu, [{
@@ -817,9 +817,9 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(async data => {
             const wordFonts = await chooseWordCloudFonts(initialLang);
             visibleHomeFonts = {
-                chill: homeTabLabels.ready,
-                barlow: homeBarlow.ready,
-                "home-barlow-600": homeBarlowSemiBold.ready,
+                chill: homeTabLabels.name,
+                barlow: homeBarlow.name,
+                "home-barlow-600": homeBarlowSemiBold.name,
             };
             applyFontGroups(document.documentElement, [wordFonts, visibleHomeFonts]);
             setBootProgress(72, "Rendering words...");
