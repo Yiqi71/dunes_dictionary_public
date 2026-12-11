@@ -1,115 +1,54 @@
-# Dunes Dictionary
+# 沙丘词典 · PSA 展览版
 
-Admin + Public Tracking System — Deployment & Usage Guide
+PSA 展览版把词条、世界地图和回声放在同一个页面。中间地图切换词条时，左右两栏会同步更新。
 
-## 1. 系统目的
+| 区域 | 内容 |
+| --- | --- |
+| 左侧 · Entry | 词条释义、出处和例子 |
+| 中间 · 世界地图 | 浏览词条、查看词条之间的关联、启动 Flythrough |
+| 右侧 · Echoes | 当前词条的笔记与回声 |
 
-本系统用于在线追踪 public 端用户行为，并在 admin dashboard 中实时/准实时可视化这些数据。
-目标是提供一个可对外演示、可长期运行的完整 demo，而非仅限本地调试。
+## 本地运行
 
-## 2. 系统架构（线上版本）
-
-```
-Public (Vercel)
-   │  POST /events
-   ▼
-API Server (ECS + Node.js + pm2)
-   │  in-memory / lightweight persistence
-   ▼
-Admin Dashboard (Vercel)
-   │  GET /api/dashboard /api/terms
-   ▼
-Visualization
-```
-
-Public：用户浏览、点击、滚动等行为的产生端。
-API Server：统一接收事件、聚合统计、提供查询接口。
-Admin：读取同一事件源并进行可视化展示。
-
-## 3. 各组件职责
-
-### 3.1 Public（Vercel）
-
-- 负责触发并发送用户行为事件
-- 所有事件统一通过相对路径：`POST /events`
-- 通过 `vercel.json` 将请求 rewrite 到后端 API Server
-
-### 3.2 API Server（ECS）
-
-- 技术栈：Node.js + Express + pm2
-- 监听地址：`0.0.0.0:3000`
-- 核心职责：
-  - 接收并记录 `POST /events`
-  - 提供统计接口：`/api/dashboard`、`/api/terms`、`/health`
-  - 由 pm2 守护运行，支持自动重启、断线后持续服务
-
-### 3.3 Admin（Vercel）
-
-- 仅负责读取和展示数据
-- 不直接存储数据
-- 通过 `vercel.json` rewrites：
-  - `/api/*` → API Server
-  - `/events` → API Server
-- Dashboard 页面刷新即可反映最新 public 行为
-
-## 4. 部署方式说明
-
-### 4.1 后端（API Server）
-
-- 部署在云服务器（ECS）
-- 通过 pm2 启动：
+首次下载时，克隆 `psa` 分支。
 
 ```bash
-pm2 start server.js --name dd-admin
-pm2 save
-pm2 startup
+git clone --branch psa --single-branch https://github.com/Yiqi71/dunes_dictionary_public.git
+cd dunes_dictionary_public
 ```
 
-- 特性：
-  - SSH 断开不影响运行
-  - 服务器重启后自动恢复
-  - 无需人工值守
-
-### 4.2 前端（Public / Admin）
-
-- 均部署在 Vercel
-- 仅通过 GitHub 更新
-- 修改流程：
-  1. 更新 GitHub 仓库
-  2. Vercel 自动重新部署
-  3. 不需要登录服务器
-
-## 5. 数据流验证方式（Demo Checklist）
-
-### 验证写入（Public → Server）
-
-1. 在 public 页面进行一次交互
-2. 本地执行：
+如果已经下载，直接进入本地 `psa` 项目目录。然后在项目根目录启动静态服务器。
 
 ```bash
-curl "http://<API_SERVER_IP>:3000/events?limit=5"
+python3 -m http.server 8000
 ```
 
-3. 确认出现最新事件
+在浏览器打开 [http://localhost:8000/combined.html](http://localhost:8000/combined.html)。展示期间保持服务器运行。
 
-### 验证读取（Server → Admin）
+## Flythrough
 
-1. 刷新 admin dashboard
-2. 观察统计数值/列表变化
-3. DevTools Network 中 `/api/dashboard` 返回 200 且数据更新
+在三栏页面点击 **Flythrough**，地图会依次聚焦各个词条，左右两栏同步切换并自动滚动。播放期间，菜单、收藏、点赞和投票等控件会隐藏。移动鼠标即可显示 **Stop Flythrough**，停止后控件会恢复。
 
-## 6. 运行与维护说明
+默认从「可供性」开始。如果已经选中其他词，播放会从当前词接着走。
 
-- 可以安全关闭 SSH 窗口
-- pm2 会持续运行服务
-- 正常情况下无需干预
-- 需要关注的情况：
-  - 服务器欠费/关机
-  - 磁盘或内存耗尽
-  - 人为停止 pm2 进程
+1. 可供性
+2. 非场所
+3. 机构
+4. 全景敞视
+5. 叙事内镜
+6. 阈限空间
+7. 廓落
+8. 心理地理学
+9. 褶子城市
+10. 诺利地图
 
-## 7. 当前系统状态总结（一句话版）
+## 主要文件
 
-This system runs a persistent backend API on ECS (managed by pm2),
-allowing public user interactions to be logged in real time and
-visualized through an admin dashboard deployed on Vercel.
+| 文件或目录 | 用途 |
+| --- | --- |
+| `combined.html` | 三栏展示入口 |
+| `index.html` | 世界地图、词条卡片和导航 |
+| `entry-panel.html`、`echoes-panel.html` | 左侧词条和右侧回声 |
+| `content/data.json` | 展览词库、默认词条及 Flythrough 顺序 |
+| `content/images/` | 词条和回声配图 |
+| `assets/fonts/subsets/` | 按界面、词条和语言加载的 WOFF2 字体子集 |
