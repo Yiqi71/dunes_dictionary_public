@@ -2,7 +2,7 @@
 // 在 index.html 的 </body> 前添加: <script type="module" src="particles.js"></script>
 
 import { state } from "./state.js";
-import { clampOffsetX, clampOffsetY } from "./uni-canvas.js";
+import { clampOffsetX, clampOffsetY, worldWidthMultiplier } from "./uni-canvas.js";
 import { getMinScaleForCurrentPath } from "./zoom.js";
 
 (function() {
@@ -335,7 +335,7 @@ import { getMinScaleForCurrentPath } from "./zoom.js";
         const centerY = window.innerHeight / 2;
         const worldX = (centerX - offsetX) / worldScale;
         const worldY = (centerY - offsetY) / worldScale;
-        const particleOffsetX = centerX - worldX * particleScale;
+        const particleOffsetX = centerX - (worldX / worldWidthMultiplier) * particleScale;
         const particleOffsetY = centerY - worldY * particleScale;
 
         currentParticleScale = particleScale;

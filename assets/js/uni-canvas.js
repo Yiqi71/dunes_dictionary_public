@@ -8,6 +8,7 @@ import { logEvent } from "/analytics.js";
 const canvas = document.getElementById("universe-canvas");
 const universeView = document.getElementById("universe-view");
 const ctx = canvas.getContext("2d");
+export const worldWidthMultiplier = document.documentElement.classList.contains("nopanel") ? 2 : 1;
 
 function updateViewportCssVars() {
     const root = document.documentElement;
@@ -50,7 +51,7 @@ function setupCanvas() {
 
 function updateGridSizeToFitHeight() {
     const viewport = getViewportSize();
-    state.baseWidth = viewport.width / 24;
+    state.baseWidth = viewport.width * worldWidthMultiplier / 24;
     state.baseHeight = viewport.height;
 }
 

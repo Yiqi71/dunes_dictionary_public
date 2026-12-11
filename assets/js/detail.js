@@ -14,6 +14,8 @@ import {
 } from "./relationManager.js"
 
 import { applyStintFallbackIn } from "./fontFallback.js";
+import { panelFontKeys, prepareFontRegion } from "./fontLoading.js";
+import { getEchoesInDisplayOrder } from "./echoOrder.js";
 import { getDisplayOriText } from "./oriDisplay.js";
 import { getOrCreateDeviceId } from "./device-id.js";
 import { logEvent, startWordView, endWordView } from "/analytics.js";
@@ -1139,6 +1141,9 @@ export function renderPanelSections() {
 
     const entryPanel = queryFloating('.panel-entry');
     if (!entryPanel) return;
+    if (!getFloatingPanel().classList.contains("hidden")) {
+        prepareFontRegion(entryPanel, panelFontKeys("entry", lang, currentWord.id));
+    }
 
     // Upper section
     const title = entryPanel.querySelector('.panel-top');
@@ -1284,6 +1289,9 @@ function renderCommentSection() {
 
     const commentPanel = queryFloating('.panel-comment');
     if (!commentPanel) return;
+    if (!getFloatingPanel().classList.contains("hidden")) {
+        prepareFontRegion(commentPanel, panelFontKeys("echoes", lang, currentWord.id));
+    }
     const panelMain = commentPanel.querySelector('.panel-main');
 
     // Upper section
@@ -1307,10 +1315,10 @@ function renderCommentSection() {
     const likedAriaLabel = lang === "en" ? "Unlike this comment" : "取消喜欢这条评论";
     const unlikedAriaLabel = lang === "en" ? "Like this comment" : "喜欢这条评论";
     contentScroll.innerHTML = `
-        ${comments.length ? comments.map((c, idx) => {
+        ${comments.length ? getEchoesInDisplayOrder(comments).map(({ comment: c, index: idx }, displayIndex) => {
             const roleLabel = c?.role?.[lang] || "";
             const nameLabel = c?.author?.[lang] || "";
-            const fallbackLabel = lang === "en" ? `Note ${idx + 1}` : `??${idx + 1}`;
+            const fallbackLabel = lang === "en" ? `Note ${displayIndex + 1}` : `??${displayIndex + 1}`;
             const titleLabel = (roleLabel || nameLabel)
                 ? `${roleLabel}${roleLabel && nameLabel ? "<br>" : ""}${nameLabel}`
                 : fallbackLabel;
@@ -1922,7 +1930,7 @@ function renderCommentMarkers(panelType = 'comment') {
     let currentWord = window.allWords.find(w => w.id == state.focusedNodeId);
     if (!currentWord || !currentWord.comments) return;
 
-    const comments = currentWord.comments;
+    const comments = getEchoesInDisplayOrder(currentWord.comments);
 
     const contentHeight = panelMain.scrollHeight;
     const visibleHeight = panelMain.clientHeight;
@@ -1934,7 +1942,7 @@ function renderCommentMarkers(panelType = 'comment') {
     // Skip markers when comments do not overflow.
     if (contentHeight <= visibleHeight) return;
 
-    comments.forEach((c, idx) => {
+    comments.forEach(({ comment: c }, idx) => {
         const sectionEl = panelMain.querySelectorAll("section")[idx];
         if (!sectionEl) return;
 

@@ -1,6 +1,6 @@
 // Imports
 import { state } from "./state.js";
-import { updateWordNodeTransforms, handleZoomWheel } from "./uni-canvas.js";
+import { updateWordNodeTransforms, handleZoomWheel, worldWidthMultiplier } from "./uni-canvas.js";
 import { country_bounding_boxes } from "./countryBoundingBoxes.js";
 import { resolveCountryCode } from "./countryMapping.js";
 import { renderPanelSections, showFloatingPanel } from "./detail.js";
@@ -11,6 +11,7 @@ import {
     updateWordFocus
 } from "./wordFocus.js";
 import { applyStintFallbackToElement } from "./fontFallback.js";
+import { prepareFontRegion } from "./fontLoading.js";
 import { getDisplayOriText } from "./oriDisplay.js";
 import {
     readSavedWordIdSet,
@@ -454,8 +455,45 @@ function isValidPosition(pos) {
            pos.top >= 5 && pos.top <= 95;
 }
 
+function allocateSpacedCountryPositions(wordsByCountry) {
+    // Percentages of the full world, so the cards stay apart while zooming.
+    const horizontalGap = 8;
+    const verticalGap = 6;
+    const grid = generateGridPoints(6, 94);
+    const placed = [];
+    const positions = {};
+    const countries = Object.keys(wordsByCountry)
+        .sort((a, b) => wordsByCountry[a].length - wordsByCountry[b].length);
+
+    for (const country of countries) {
+        const center = getCountryCenter(country);
+        const distance = point => Math.hypot(
+            (point.left - center.left) / horizontalGap,
+            (point.top - center.top) / verticalGap
+        );
+        const nearest = [...grid].sort((a, b) => distance(a) - distance(b));
+        positions[country] = [];
+        for (const point of nearest) {
+            if (positions[country].length === wordsByCountry[country].length) break;
+            if (placed.some(other => Math.abs(other.left - point.left) < horizontalGap &&
+                Math.abs(other.top - point.top) < verticalGap)) continue;
+
+            positions[country].push(point);
+            placed.push(point);
+        }
+        if (positions[country].length < wordsByCountry[country].length) return null;
+    }
+
+    for (const point of placed) usedPositions.add(`${point.left},${point.top}`);
+    return positions;
+}
+
 function allocatePositionsForCountries(wordsByCountry) {
     usedPositions.clear();
+    if (worldWidthMultiplier > 1) {
+        const spaced = allocateSpacedCountryPositions(wordsByCountry);
+        if (spaced) return spaced;
+    }
     const countryPositions = {};
 
     const sortedCountries = Object.keys(wordsByCountry).sort((a, b) => {
@@ -756,6 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTabLabels();
     logEvent("page_loaded", { lang: initialLang });
     setBootProgress(42, "Loading data...");
+    const homeFonts = prepareFontRegion(document.documentElement, ["world-zh", "shell", "world-shared"]);
     fetch('/content/data.json')
         .then(response => {
             if (!response.ok) {
@@ -763,7 +802,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             return response.json();
         })
-        .then(data => {
+        .then(async data => {
+            await homeFonts;
             setBootProgress(72, "Rendering words...");
             window.allWords = data.words;
             if (typeof window.__DD_BOOT_DEBUG_REPORT__ === "function") {

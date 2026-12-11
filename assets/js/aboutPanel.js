@@ -1,6 +1,7 @@
 import {
     state
 } from "./state.js";
+import { panelFontKeys, prepareFontRegion } from "./fontLoading.js";
 import {
     updateRelations
 } from "./relationManager.js";
@@ -39,6 +40,7 @@ function renderAboutContent() {
 
     const aboutPanel = queryAbout('.panel-entry');
     if (!aboutPanel) return;
+    prepareFontRegion(aboutPanel, panelFontKeys("about", lang));
 
     const aboutTitle = aboutPanel.querySelector('.panel-top');
     const aboutBottom = aboutPanel.querySelector('.panel-bottom');

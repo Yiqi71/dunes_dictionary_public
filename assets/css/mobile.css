@@ -377,7 +377,7 @@
   #about-panel .panel-bottom .diagram-caption {
     color: #FAF4E5;
     text-align: justify;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;

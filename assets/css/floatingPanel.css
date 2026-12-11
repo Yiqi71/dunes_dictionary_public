@@ -41,10 +41,18 @@
     transform: translateX(100%);
 }
 
-body.flythrough-active #floating-panel {
+body.flythrough-active:not([data-panel]) #floating-panel {
     opacity: 0;
     pointer-events: none;
     transform: translateX(100%);
+}
+
+body[data-panel].flythrough-active :is(#section-understanding-vote, .note-like-toggle, .diagram-arrow, .panel-tabs) {
+    display: none;
+}
+
+body[data-panel].flythrough-active .panel-slide {
+    visibility: hidden;
 }
 
 #floating-panel:not(.hidden),
@@ -180,7 +188,7 @@ body.flythrough-active #floating-panel {
 .panel-top p {
     color: #FAF4E5;
     text-align: center;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 20.735px;
     font-style: normal;
     font-weight: 600;
@@ -188,7 +196,7 @@ body.flythrough-active #floating-panel {
 :lang(en) .panel-top p {
     color: #FAF4E5;
     text-align: center;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 20.735px;
     font-style: normal;
     font-weight: 600;
@@ -207,7 +215,7 @@ body.flythrough-active #floating-panel {
     margin: 0;
     padding: 0;
     color: #FAF4E5;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 30px;
     font-style: normal;
     font-weight: 600;
@@ -218,7 +226,7 @@ body.flythrough-active #floating-panel {
     margin: 0;
     padding: 0;
     color: #FAF4E5;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 66px;
     font-style: normal;
     font-weight: 400;
@@ -230,7 +238,7 @@ body.flythrough-active #floating-panel {
 .panel-comment .panel-top .term-main {
     color: #43403B;
     text-align: center;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 30px;
     font-style: normal;
     font-weight: 600;
@@ -238,7 +246,7 @@ body.flythrough-active #floating-panel {
 }
 :lang(en) .panel-comment .panel-top .term-main {
     color: #43403B;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 66px;
     font-style: normal;
     font-weight: 400;
@@ -250,7 +258,7 @@ body.flythrough-active #floating-panel {
     margin: 0;
     padding: 0;
     color: #FAF4E5;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 66px;
     font-style: normal;
     font-weight: 400;
@@ -266,7 +274,7 @@ body.flythrough-active #floating-panel {
 .panel-comment .panel-top .term-ori {
     color: #43403B;
     text-align: center;
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 66px;
     font-style: normal;
     font-weight: 400;
@@ -290,7 +298,7 @@ body.flythrough-active #floating-panel {
     margin: 0;
     padding: 0;
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 575;
@@ -313,7 +321,7 @@ body.flythrough-active #floating-panel {
     padding: 0;
     color: #43403B;
     text-align: center;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 30px;
     font-style: normal;
     font-weight: 600;
@@ -326,7 +334,7 @@ body.flythrough-active #floating-panel {
     margin: 0;
     color: #43403B;
     text-align: center;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 60px;
     font-style: normal;
     font-weight: 575;
@@ -334,7 +342,7 @@ body.flythrough-active #floating-panel {
 }
 
 :lang(en) .panel-comment .panel-top .comment-top-echoes {
-    font-family: "Stint Ultra Condensed";
+    font-family: var(--dd-stint, "Dunes Unloaded"), sans-serif;
     font-size: 66px;
     font-style: normal;
     font-weight: 400;
@@ -345,7 +353,7 @@ body.flythrough-active #floating-panel {
     padding: 0;
     color: #43403B;
     text-align: center;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;
@@ -433,7 +441,7 @@ body.flythrough-active #floating-panel {
     transform: translateY(-50%);
     display: none;
     color: #43403B;
-    font-family: "Barlow Condensed", "ChillDIN";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 600;
@@ -640,7 +648,7 @@ html:lang(en) #floating-panel .panel-comment {
 .panel-comment .panel-bottom .note-body * {
     color: #43403B;
     text-align: justify;
-    font-family: "ChillDINGothic Condensed";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
@@ -653,7 +661,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body,
 html:lang(en) .panel-comment .panel-bottom .note-body * {
     color: #43403B;
     text-align: justify;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 21px;
     font-style: normal;
     font-weight: 300;
@@ -665,7 +673,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 .panel-comment .panel-bottom .note-body .diagram-caption {
     color: #43403B;
     text-align: justify;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;
@@ -900,7 +908,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 #section-understanding-vote .entry-vote-question {
     text-align: center;
     color: #E3DDD0;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 600;
@@ -909,7 +917,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 }
 
 :lang(en) #section-understanding-vote .entry-vote-question {
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 600;
@@ -931,7 +939,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
     border: 1px solid #FAF4E5;
     background: transparent;
     color: #E3DDD0;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 600;
@@ -965,7 +973,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
     align-items: center;
     justify-content: center;
     text-align: center;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
@@ -976,7 +984,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 }
 
 :lang(en) #section-understanding-vote .entry-vote-submit {
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
@@ -987,7 +995,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 #section-understanding-vote .entry-vote-note {
     text-align: center;
     color: rgba(250, 244, 229, 0.75);
-    font-family: "ChillDINGothic Condensed", "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 18px;
@@ -995,7 +1003,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 }
 
 :lang(en) #section-understanding-vote .entry-vote-note {
-    font-family: "Barlow Condensed", "ChillDINGothic";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
     letter-spacing: 0.2px;
 }
@@ -1038,7 +1046,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 /* �?*/
 .panel-bottom p {
     color: #FAF4E5;
-    font-family: "ChillDINGothic Condensed";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
@@ -1047,7 +1055,7 @@ html:lang(en) .panel-comment .panel-bottom .note-body * {
 }
 :lang(en) .panel-bottom p {
     color: #FAF4E5;
-    font-family: "Barlow Condensed","ChillDINGothic";
+    font-family: var(--dd-barlow, "Dunes Unloaded"),var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 21px;
 font-style: normal;
 font-weight: 300;
@@ -1065,7 +1073,7 @@ letter-spacing: 0.42px;
 
 .panel-bottom h2 {
     color: #FAF4E5;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 40px;
     font-style: normal;
     font-weight: 600;
@@ -1074,7 +1082,7 @@ letter-spacing: 0.42px;
 }
 :lang(en) .panel-bottom h2 {
     color: #FAF4E5;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
 font-size: 36px;
 font-style: normal;
 font-weight: 500;
@@ -1092,7 +1100,7 @@ line-height: 40px;
 .panel-bottom h3 {
     color: #FAF4E5;
     text-align: justify;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
@@ -1103,7 +1111,7 @@ line-height: 40px;
 /* Entry panel: brief definition subheadings (zh) */
 .panel-entry #section-brief h3 {
     color: #FAF4E5;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 40px;
     font-style: normal;
     font-weight: 600;
@@ -1115,7 +1123,7 @@ line-height: 40px;
 :lang(en) .panel-entry #section-brief h3 {
     text-align: left;
     color: #FAF4E5;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 36px;
     font-style: normal;
     font-weight: 500;
@@ -1126,7 +1134,7 @@ line-height: 40px;
 :lang(en) .panel-entry section div p {
     color: #FAF4E5;
     /* body */
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 21px;
     font-style: normal;
     font-weight: 300;
@@ -1137,7 +1145,7 @@ line-height: 40px;
 /* Entry panel body text (Chinese) */
 .panel-entry .panel-bottom div p {
     color: #FAF4E5;
-    font-family: "ChillDINGothic Condensed", "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
@@ -1154,7 +1162,7 @@ line-height: 40px;
 
 .panel-bottom .left-title {
     color: #FAF4E5;
-    font-family: "ChillDINGothic Condensed", "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
@@ -1167,7 +1175,7 @@ line-height: 40px;
 }
 :lang(en) .panel-comment .panel-bottom .left-title {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -1177,7 +1185,7 @@ line-height: 40px;
 .panel-bottom .diagram-caption {
     color: #FAF4E5;
     text-align: justify;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 15px !important;
     font-style: normal;
     font-weight: 400;
@@ -1189,7 +1197,7 @@ line-height: 40px;
 .panel-bottom .diagram-source {
     color: #FAF4E5;
     text-align: justify;
-    font-family: "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 300;
@@ -1208,7 +1216,7 @@ line-height: 40px;
 
 .panel-bottom .proposer-name {
     color: #FAF4E5;
-    font-family: "ChillDINGothic","ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"),var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 24px;
     font-style: normal;
     font-weight: 600;
@@ -1229,7 +1237,7 @@ line-height: 40px;
 
 .panel-bottom .proposer-year p {
     color: #FAF4E5;
-    font-family: "ChillDINGothic", "ChillDIN";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 325;
@@ -1244,7 +1252,7 @@ line-height: 40px;
 
 .panel-bottom #editors-container p {
     color: #FAF4E5;
-    font-family: "ChillDINGothic Condensed";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 14px;
     font-style: normal;
     font-weight: 500;
@@ -1258,7 +1266,7 @@ line-height: 40px;
 
 :lang(en) .panel-entry .panel-bottom #editors-container p {
     color: #FAF4E5;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;
@@ -1268,7 +1276,7 @@ line-height: 40px;
 /* 笔记面板的editors-container p颜色 */
 .panel-comment .panel-bottom #editors-container p {
     color: #43403B;
-    font-family: "ChillDINGothic";
+    font-family: var(--dd-condensed, "Dunes Unloaded"), sans-serif;
     font-size: 20px;
     font-style: normal;
     font-weight: 600;
@@ -1276,7 +1284,7 @@ line-height: 40px;
 }
 :lang(en) .panel-comment .panel-bottom #editors-container p {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 15px;
     font-style: normal;
     font-weight: 400;
@@ -1461,7 +1469,7 @@ line-height: 40px;
     padding: 25px 14px;
 
     color: #FAF4E5;
-    font-family: "ChillDIN";
+    font-family: var(--dd-chill, "Dunes Unloaded"), sans-serif;
     font-size: 18px;
     font-style: normal;
     font-weight: 700;
@@ -1478,7 +1486,7 @@ line-height: 40px;
 }
 :lang(en) .panel-tabs button {
     color: #43403B;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -1493,7 +1501,7 @@ line-height: 40px;
 
 :lang(en) .panel-entry .panel-bottom .left-title {
     color: #FAF4E5;
-    font-family: "Barlow Condensed";
+    font-family: var(--dd-barlow, "Dunes Unloaded"), sans-serif;
     font-size: 16px;
     font-style: normal;
     font-weight: 500;

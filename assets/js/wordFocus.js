@@ -6,6 +6,7 @@ import { updateRelations } from "./relationManager.js";
 import { renderPanelSections , showFloatingPanel, scrollToTop, resetFloatingPanelState } from "./detail.js";
 import { moveIndicator } from "./menu.js";
 import { getDisplayOriText } from "./oriDisplay.js";
+import { prepareFontRegion, previewFontKeys } from "./fontLoading.js";
 
 
 let focusedWord = null;
@@ -666,6 +667,7 @@ export function updateWordDetails(options = {}) {
 
     // 显示details
     const detailDiv = document.getElementById("word-details");
+    prepareFontRegion(detailDiv, previewFontKeys(lang, word.id));
     if (reveal) {
         detailDiv.classList.remove('hidden');
         fadeInDetailsAfterTransition();

@@ -27,17 +27,6 @@ const PANEL_READ_START_DELAY = 350;
 const PANEL_SYNC_CHANNEL = "dunes-focus";
 const PANEL_READ_SYNC_KEY = "dd_panel_flythrough_read";
 const PANEL_READ_TARGETS = ["entry", "echoes"];
-const FLYTHROUGH_ROUTE = [
-    "2",
-    "4",
-    "9",
-    "11",
-    "12",
-    "1", "7",
-    "3", "5", "6",
-    "8", "10"
-];
-
 function isMobileLayout() {
     return window.matchMedia("(max-width: 768px)").matches;
 }
@@ -82,7 +71,9 @@ function toWordId(value) {
 }
 
 function getAvailableFlythroughRoute() {
-    return FLYTHROUGH_ROUTE.filter(id => document.getElementById(id));
+    return (window.allWords ?? [])
+        .map(word => String(word.id))
+        .filter(id => document.getElementById(id));
 }
 
 function syncRouteIndexToCurrent(currentId, route) {
@@ -299,7 +290,10 @@ function tick() {
 }
 
 function setButtonActive(active) {
-    document.getElementById("flythrough-button")?.classList.toggle("active", active);
+    const button = document.getElementById("flythrough-button");
+    if (!button) return;
+    button.classList.toggle("active", active);
+    button.querySelector(".flythrough-label").textContent = active ? "Stop Flythrough" : "Flythrough";
 }
 
 const IDLE_HIDE_DELAY = 3000; // ms of no mouse movement before the button fades out
@@ -337,8 +331,7 @@ function ensureFlythroughButton() {
 
     btn = document.createElement("button");
     btn.id = "flythrough-button";
-    btn.setAttribute("aria-label", "Toggle flythrough mode");
-    btn.innerHTML = '<span class="flythrough-dot"></span>Flythrough';
+    btn.innerHTML = '<span class="flythrough-dot" aria-hidden="true"></span><span class="flythrough-label">Flythrough</span>';
     (document.getElementById("app-root") || document.body).appendChild(btn);
     return btn;
 }
@@ -354,6 +347,7 @@ export function startFlythrough() {
     isActive = true;
     flythroughRouteIndex = syncRouteIndexToCurrent(state.focusedNodeId, getAvailableFlythroughRoute());
     document.body.classList.add("flythrough-active");
+    broadcastPanelReadMessage({ type: "flythrough-mode", active: true });
     hideIndexFloatingPanel();
     setButtonActive(true);
     restTimer = setTimeout(tick, INITIAL_DELAY);
@@ -363,6 +357,7 @@ export function stopFlythrough() {
     if (!isActive) return;
     isActive = false;
     document.body.classList.remove("flythrough-active");
+    broadcastPanelReadMessage({ type: "flythrough-mode", active: false });
     setButtonActive(false);
     cancelFly();
     cancelPanelRead({ force: true, resetScroll: true });

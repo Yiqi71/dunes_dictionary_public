@@ -25,6 +25,7 @@ import {
 } from "./zoom.js";
 import { logEvent, startWordView, endWordView } from "/analytics.js";
 import { getDisplayOriText } from "./oriDisplay.js";
+import { prepareFontRegion } from "./fontLoading.js";
 
 // �?menu.js 文件顶部�?import 部分添加
 import { showAboutPanel } from "./aboutPanel.js";
@@ -483,6 +484,7 @@ function displaySearchResults(words) {
     const resultsContainer = document.getElementById('search-results');
     const lang = normalizeLang(document.documentElement.lang || "zh");
     if (!resultsContainer) return;
+    prepareFontRegion(resultsContainer, ["search", "world-shared"]);
     
     resultsContainer.classList.remove('hidden');
     if (words.length === 0) {

@@ -4,6 +4,8 @@
 
 import { getDisplayOriText } from "./oriDisplay.js";
 import { getOrCreateDeviceId } from "./device-id.js";
+import { panelFontKeys, prepareFontRegion } from "./fontLoading.js";
+import { getEchoesInDisplayOrder } from "./echoOrder.js";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -833,10 +835,10 @@ function renderEchoesPanel() {
 
     contentScroll.innerHTML = `
         ${comments.length
-            ? comments.map((c, idx) => {
+            ? getEchoesInDisplayOrder(comments).map(({ comment: c, index: idx }, displayIndex) => {
                 const roleLabel   = c?.role?.[lang]   || "";
                 const nameLabel   = c?.author?.[lang] || "";
-                const fallback    = lang === "en" ? `Note ${idx + 1}` : `注${idx + 1}`;
+                const fallback    = lang === "en" ? `Note ${displayIndex + 1}` : `注${displayIndex + 1}`;
                 const titleLabel  = (roleLabel || nameLabel)
                     ? `${roleLabel}${roleLabel && nameLabel ? "<br>" : ""}${nameLabel}`
                     : fallback;
@@ -1151,7 +1153,8 @@ async function transitionPanelContentForFlythrough(focusedNodeId, lang) {
     panelState.focusedNodeId = focusedNodeId;
     panelState.currentLang   = normalizeLang(lang);
     syncDocumentLang();
-    render();
+    await render();
+    if (token !== panelSwitchTransitionToken) return;
 
     const newPanelMain = getActivePanelMain();
     if (!newPanelMain) return;
@@ -1245,7 +1248,12 @@ async function startFlythroughRead(command = {}) {
 
 function handleSyncMessage(data = {}) {
     const { type, focusedNodeId, lang } = data;
+    if (type === "flythrough-mode") {
+        document.body.classList.toggle("flythrough-active", data.active === true);
+        return;
+    }
     if (type === "focus-change") {
+        if (!panelState.allWords.some(word => String(word.id) === String(focusedNodeId))) return;
         if (flythroughSwitchShouldFade) {
             flythroughSwitchShouldFade = false;
             cancelFlythroughRead({ resetScroll: false, preserveLoopCopies: true });
@@ -1330,12 +1338,14 @@ function updateScrollHandlers() {
 // ---------------------------------------------------------------------------
 
 function setupSync() {
+    const centerFrame = window.frameElement?.parentElement?.querySelector("#frame-index");
+    if (centerFrame) {
+        const active = centerFrame.contentDocument?.body?.classList.contains("flythrough-active");
+        document.body.classList.toggle("flythrough-active", Boolean(active));
+    }
     try {
         const channel = getSyncChannel();
-        if (!channel) return;
-        channel.onmessage = (event) => {
-            handleSyncMessage(event.data || {});
-        };
+        if (channel) channel.onmessage = event => handleSyncMessage(event.data || {});
     } catch (_) {}
 
     window.addEventListener("storage", (event) => {
@@ -1351,9 +1361,13 @@ function setupSync() {
 // ---------------------------------------------------------------------------
 
 function render() {
+    const area = getPanelKind();
+    const panel = document.querySelector(area === "entry" ? ".panel-entry" : ".panel-comment");
+    const fontsReady = prepareFontRegion(panel, panelFontKeys(area, panelState.currentLang, panelState.focusedNodeId));
     removeFlythroughLoopCopies();
     renderEntryPanel();
     renderEchoesPanel();
+    return fontsReady;
 }
 
 // ---------------------------------------------------------------------------
@@ -1387,9 +1401,9 @@ async function init() {
     }
     panelState.allWords = data.words || [];
 
-    // Default to home node if nothing set
-    if (!panelState.focusedNodeId) {
-        const homeId = data.home_node_id ?? panelState.allWords[0]?.id;
+    // Old saved positions and direct links may point to a removed word.
+    if (!panelState.allWords.some(word => String(word.id) === String(panelState.focusedNodeId))) {
+        const homeId = data.meta?.home_node_id ?? panelState.allWords[0]?.id;
         if (homeId != null) panelState.focusedNodeId = String(homeId);
     }
 
