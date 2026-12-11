@@ -687,6 +687,25 @@
             "en": "Urbanism"
           },
           "date": "2023/09/20"
+        },
+        {
+          "content": {
+            "zh": "这几年我个人的体感和观察，觉得大部分展览，无论是设计展还是艺术展，往往不太有场所感，观众来到展场的心态和看展的状态都有点像逛商场，“玲琅满目下的走马观花”。我认为的原因大都是过于日常以及过于反常后，缺少身体上本能的连接。故此，“林子大了”至少在展场本身上我比较在意的是调动我们的身体，试着建立起“大家愿意说心里话、能够听进去心里话”的场所。",
+            "en": "Over the past few years, my own gut sense and observations have been that most exhibitions—whether design shows or art exhibitions—tend to lack a genuine sense of place. Visitors walk into the gallery with the mindset and viewing habits of mall shoppers: \"window-shopping through a dazzling spectacle.\" To my mind, this happens largely because, caught between the overly mundane and the overly bizarre, the experience loses any visceral, bodily connection. For this reason, when it comes to \"It Takes All Sorts\"—at least in terms of the exhibition space itself—what matters most to me is engaging our bodies and trying to build a place where \"people feel willing to speak from the heart, and able to truly take in what others have to say.\""
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "刘阳（大料建筑）",
+            "en": "Liu Yang (DL Atelier)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2023/09/20"
         }
       ],
       "online_date": "2026/02/08"
@@ -996,6 +1015,25 @@
             "en": "Architecture"
           },
           "date": "2019/09/30"
+        },
+        {
+          "content": {
+            "zh": "沙丘研究所在《切线》发表过一篇文章，叫《走廊的抵达与不可抵达》，我们探索了走廊这种空间装置的流行如何与现代性、官僚系统的生长同步并举。感兴趣的话，可以去切线网站查看这篇文章：https://www.tangentessays.com/essays/on-corridor-the-paradox-of-arrival/",
+            "en": "Dunes Workshop once published an essay in Tangent titled \"On Corridor: The Paradox of Arrival.\" In this piece, we explore how the prevalence of the corridor as a spatial device developed in tandem with the rise of modernity and bureaucratic systems. If you are interested, you can find the full essay on the Tangent website: https://www.tangentessays.com/essays/on-corridor-the-paradox-of-arrival/"
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "飞樾",
+            "en": "Feiyue"
+          },
+          "background": {
+            "zh": "城市学",
+            "en": "Urbanism"
+          },
+          "date": "2019/09/30"
         }
       ],
       "online_date": "2026/02/08"
@@ -1277,6 +1315,25 @@
               }
             }
           ]
+        },
+        {
+          "content": {
+            "zh": "我们与胡妍、李涵老师交流这个词的时候，首先想到了出自 ETH 的一项研究，它探讨了机场与监狱是如何可以相提并论的。不管是收押、核验、被分配到某个封闭单元……这空间序列惊人地相似。只是最终，监狱将犯人分配到了密闭而静止的囚房，机场将乘客分配到了即将驶入蓝天的机舱内。\n\n胡妍、李涵老师接着回应到，抛开历史和学术上的引申，单从字面意义来说：所谓全景敞视，就是有许许多多的视角，每个视角都向你敞开，并由一种结构连接成一个整体；对我们来说，它满足的是人观看的欲望，即人总想通过有限的双眼看到更多，看尽这个大千世界。",
+            "en": "When we discussed this term with Yan Hu and Han Li, what immediately came to mind was a study out of ETH exploring how airports resemble prisons. From intake and verification to being assigned to an enclosed unit—the spatial sequence is strikingly similar. The only difference lies at the end: a prison places inmates in sealed, stationary cells, whereas an airport places passengers inside a cabin bound for the open sky.\nIn response, Yan Hu and Han Li noted that, setting aside historical and academic extrapolations and taking the term purely literally, #panopticism# means having a multitude of perspectives, each open to you and connected into a single whole by a structure. For us, it fulfills the human desire to look—the constant urge to see more through our limited pair of eyes, to take in this vast, multifaceted world."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "胡妍、李涵（绘造社）",
+            "en": "Hu Yan, Li Han (Drawing Architecture)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2020/06/11"
         }
       ],
       "online_date": "2026/02/08"
@@ -2339,8 +2396,8 @@
         ]
       },
       "example_sentence": {
-        "zh": "部分批判性社会理论忽视\"关怀\", 认为\"关怀\"是私人，家庭领域的活动。然而很多时候，\"关怀阶级\"营造了公共空间和公共变革的前提，也应当被重新思考。",
-        "en": "Some critical social theories overlook \"care\", considering it an activity within the private and family domains. However, many times, the \"care class\" has created the preconditions for public space and public change and should be rethought."
+        "zh": "部分批判性社会理论忽视\"关怀\", 认为\"关怀\"是私人，家庭领域的活动，缺乏政治性讨论的可能，是对积极行动和结构性变革的逃避，有去政治化的色彩。然而很多时候，\"关怀阶级\"营造了公共空间和公共变革的前提，也应当被重新思考。",
+        "en": "Some critical social theories overlook \"care\", considering it an activity within the private and family domains, lacking the possibility of political discussion, and seeing it as an evasion of active action and structural change, with a depoliticizing tint. However, many times, the \"care class\" has created the preconditions for public space and public change and should be rethought."
       },
       "diagrams": [],
       "related_terms": [
@@ -2698,6 +2755,81 @@
             "en": "Architecture"
           },
           "date": "2024/07/22"
+        },
+        {
+          "content": {
+            "zh": "我们和建筑师孟子围绕“阈限空间”聊了约一个小时。谈话是从一张照片开始——孟子此前在一家芜湖的全季酒店里拍摄的。这个场景是阈限空间吗？我们都认为是的，大概不会有什么人反对。但他拍下这张照片的初衷只是很喜欢这个空间，以至于在走廊里来回走了好几圈。这是一个改造项目，建筑原有的高差使得走廊的两个标高在平面上发生了某种错动，甚至带有一点表现主义的意味。孟子说，这个建筑师至少是有追求的。\n当然，这两种判断似乎并不矛盾。我们有这样的初步感受：当下关于“阈限空间”的讨论，更多地发生在文化研究、媒介研究、电影研究乃至电子游戏的领域；然后在互联网上，人们讨论它为什么让人感觉恐怖、古怪——反而较少是从建筑学本体出发的。孟子对于这个空间是否异样、是否瘆人并无太大兴趣。我们问：《闪灵》里的酒店走廊是否也让你感到不安呢？孟子承认这一点。但他认为，场景的营造和空间本身是两回事。最后我倒都同意以这个方式来解释这种不安：走廊作为一种连通性的空间，其本身就隐含着某种意味——人可以同时看到很多扇门，但并不知道门的另一侧有什么，而这构成了恐怖片所必要的也是某种危机的蛰伏，或未知物的隐藏。\n那么，建筑师是否也被某种观看空间的方式所“训练”了呢？我们注意到，孟子在看到这个酒店走廊的时候，几乎是下意识地，即是去理解这个空间是如何被塑造出来的：它是既有建筑的改造，它有两个不同的标高，建筑师出现了，他如何消解或者利用这个高差。而当一个空间中本来带有人们所说的异样特质的东西获得了某种建造上的解释，它是否也就在一定程度上失去了其“异样性”？当然，反过来说，大众文化对于空间的感知也并非全然自发的。人们看过的电影、玩过的游戏，以及在互联网上反复遭遇的某一类图像，也都在训练着人们观看空间的方式。\n另一个我们和孟子争论了很久的问题是，材质是否能够改变一个空间的“阈限性”？我们试图考查的是，在空间的布局和构成完全不变的情况下，不管铺的是一张上世纪九十年代的花地毯，还是质地精良的大理石，它是否都还是一个阈限空间？孟子则几次拒绝了这个问题的前提。在他看来，这种将空间的几何构成与其表皮剥离开来的讨论方式本身就是有问题的。材质、色彩、光线，并不是附加于一个空间之上的东西，而恰恰是这个空间得以成为这个空间的本体性原因。\n不过，当我们回溯到阈限空间的原初意味，也就是它作为一种功能含混、尚未被明确界定的空间，我们倒是颇有共识。即使回到人类学的语境中，我们也不妨认为，介于两种身份之间的状态未必是某种身份的真空，而可能是多重身份的叠加。孟子说，建筑师其实是很喜欢阈限空间的——去看看建筑院校的学生作业就知道了：大量的楼梯、坡道，有时候人们甚至不知道这些楼梯和坡道究竟是要通往哪里的。但也正是在这些连接一个房间与另一个房间的地方，建筑师拥有着更大的创作余地。\n顺着这个思路，我们也聊到了阈限空间与现代性的关系。是否可以说，正是现代建筑对空间高度明晰的功能划分，才使得功能与功能之间的那些部分，浮现为某种意义上的“空白”？而颇有意思的是，在一个用途已经被任务书逐一规定了的建筑中，建筑师所能去发明用途、或者暂且搁置对用途的讨论的地方，也恰恰是这些空白。那么，那些在大众文化中被认为是失去了某种东西的空间，在建筑师眼中，或许正是因为它尚未被充满，建筑的一刻在得以发生。",
+            "en": "We spent about an hour talking with architect Mengzi about \"liminal space.\" The conversation began with a photograph Mengzi had taken earlier at a Ji Hotel in Wuhu. Does the scene qualify as a liminal space? We all agreed it does—few would likely argue otherwise. Yet his original reason for taking the photo was simply that he liked the space so much he paced back and forth down the corridor several times. It was a renovation project: the building's preexisting level changes caused the corridor's two elevations to shift out of alignment in plan, lending the space an almost Expressionist quality. As Mengzi put it, at the very least, the architect had real ambition.\nOf course, these two readings are not mutually exclusive. Our initial impression was that contemporary discussions of \"liminal space\" take place largely within cultural studies, media studies, film studies, and even video games, while online, people debate why such spaces feel eerie or uncanny—seldom approaching the subject from within the discipline of architecture itself. Mengzi had little interest in whether the corridor felt strange or unsettling. We asked him: doesn't the hotel hallway in #The Shining# make you uneasy too? Mengzi admitted that it did, though he maintained that the staging of a scene and the space itself are two separate things. In the end, we all ended up agreeing on a way to account for that unease: as a connective space, a corridor carries an inherent ambiguity—you can see numerous doors at once without knowing what lies behind any of them, creating the latent danger or hidden unknown essential to horror cinema.\nHave architects, then, also been \"trained\" into a particular way of seeing space? We noticed that the moment Mengzi saw this hotel corridor, he almost instinctively set out to understand how the space had been shaped: it was an adaptive reuse of an existing building, it had two distinct floor levels, and an architect had intervened to either resolve or capitalize on that elevation difference. Once the qualities people describe as uncanny are given a constructional explanation, does the space lose a measure of its \"uncanniness\"? Conversely, of course, popular culture's perception of space is hardly spontaneous either. The films people watch, the games they play, and the recurring types of imagery they encounter online all train their eyes to read space in specific ways.\nAnother question we debated with Mengzi at length was whether materiality can alter a space's \"liminality.\" What we wanted to test was this: assuming the layout and spatial configuration remain completely unchanged, does a corridor remain a liminal space whether it is carpeted in a 1990s floral pattern or clad in fine marble? Mengzi repeatedly rejected the very premise of the question. In his view, separating a space's geometry from its skin is fundamentally flawed. Material, color, and light are not mere overlays applied to a space; they are the ontological conditions that make the space what it is in the first place.\nYet when we traced liminal space back to its original meaning—as a functionally ambiguous, as-yet-undefined zone—we found plenty of common ground. Even in its anthropological sense, the threshold state between two identities need not be a vacuum of identity; it can just as easily be a superimposition of multiple identities. Mengzi noted that architects are actually quite fond of liminal spaces—just look at student projects in architecture schools: endless stairs and ramps that sometimes seem to lead nowhere in particular. Yet it is precisely in these transitional zones linking one room to another that architects enjoy the greatest creative latitude.\nFollowing this line of thought, we also touched on the relationship between liminal space and modernity. Could it be that modern architecture's rigid division of space into clearly defined functions is precisely what caused the interstitial zones between those functions to emerge as \"blanks\"? Intriguingly, inside a building whose uses have already been itemized down to the last detail by the architectural program, those very blanks are where an architect can invent new uses—or temporarily suspend the question of function altogether. Thus, the very spaces that popular culture perceives as haunted by a sense of loss or absence may, in the eyes of an architect, be where the true moment of architecture comes into being—precisely because they have yet to be filled."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "孟子（ARC Z）",
+            "en": "Meng Zi (ARC Z)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2024/07/22",
+          "images": [
+            {
+              "src": "images/阈限空间_note3_1.png",
+              "caption": {
+                "zh": "孟子自摄。",
+                "en": "Photography: Meng Zi."
+              }
+            }
+          ]
+        },
+        {
+          "content": {
+            "zh": "阈限空间，是悬置在边界之间、非此非彼的中间地带。它常常被当成纯粹的过渡，只是通往别处的通道，在建筑与城市里隐匿不见。在我们的实践中，一直关注这类空间自带的不确定性与开放性，以及无限的可能性。内盒院，我们给冬大妈设计了一个可推拉的浴室棚，从厨房侧面推出，临时占用自家入口门前的空间，实现一种功能的临时转换；众形顶，来源于广东大排档的启示，夜间推拉棚会向外推出，临时占用门前的人行步道。众形顶则是一个可骑行的推拉棚，可以临时占用街道或广场的闲置空间，生成容纳事件的公共场域；阈限城市，一个互动装置，抽象的表达了一个可被使用和探索的中间地带，它由日常被刻意隐藏的风管构成，经过排列组织，连接空间与时间的片段。",
+            "en": "Liminal space is an in-between zone suspended between boundaries—neither wholly one thing nor the other. Often dismissed as mere transition, a passageway leading somewhere else, it tends to fade out of sight within architecture and the city. Throughout our practice, we have consistently focused on the inherent uncertainty, openness, and boundless possibilities of such spaces. For Plugin House, we designed a retractable shower enclosure for Auntie Dong that slides out from the side of her kitchen, temporarily claiming the threshold outside her front door to enable a temporary shift in function. People's Canopy draws inspiration from Guangdong #dai pai dong#—open-air street stalls—whose retractable awnings extend outward at night to temporarily occupy the sidewalk out front. Building on that logic, People's Canopy itself is a rideable retractable canopy that can temporarily claim underused space on a street or plaza, generating a public realm capable of hosting events. Finally, Liminal City, an interactive installation, offers an abstract expression of an in-between zone open to use and exploration; constructed from ventilation ducts that are ordinarily kept hidden from view, it arranges and organizes these conduits to connect fragments of space and time."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "何哲（众建筑）",
+            "en": "He Zhe (People's Architecture Office)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2024/07/22"
+        },
+        {
+          "content": {
+            "zh": "这张照片是我家楼下的自行车库，它甚至是一个通常意义上的阈限空间的升级版：它提供了两条锐角相交的、同等强度的、无性格的地下室走廊。这个空间甚至有些戏剧化，像一个心理学测试，对于第一次推着自行车进入到这个空间的人来说，你必须要在两个毫无把握的选择中做出选择，稳准狠地击中了选择困难症患者的要害。",
+            "en": "This photo shows the bike garage downstairs in my building—an upgraded take, even, on the conventional liminal space: it presents two featureless, equally weighted basement corridors intersecting at an acute angle. There is something almost theatrical about the space, like a psychological test: for anyone wheeling a bike in for the first time, you are forced to pick between two completely blind options, striking with surgical precision at the Achilles' heel of the chronically indecisive."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "孙海霆",
+            "en": "Sun Haiting"
+          },
+          "background": {
+            "zh": "建筑摄影",
+            "en": "Architecture Photography"
+          },
+          "date": "2024/07/22",
+          "images": [
+            {
+              "src": "images/阈限空间_note5_1.png",
+              "caption": {
+                "zh": "孙海霆自摄。",
+                "en": "Photography: Sun Haiting."
+              }
+            }
+          ]
         }
       ],
       "online_date": "2026/02/08"
@@ -3805,7 +3937,62 @@
           "en": "No author info yet."
         }
       },
-      "comments": [],
+      "comments": [
+        {
+          "content": {
+            "zh": "我们尝试通过一次哲学与建筑的跨领域合作，理解 Khôra / Chora。\n\n1985年，哲学家雅克·德里达（Jacques Derrida）与建筑师彼得·埃森曼（Peter Eisenman）开始合作，为巴黎拉维莱特公园（Parc de la Villette）设计一座花园。这段合作后来以专著 Chora L Works 的形式出版，留下了双方的讨论、通信、草图与建筑方案。\n\n我们尝试将两位创作者的图纸并置，观察一个哲学概念如何进入建筑实践。\n\n德里达：一张网？一件乐器？\n\n在德里达为花园绘制的手稿中，我们看到一个中心带有网格、边缘逐渐扭曲变形的对象。\n\n在给埃森曼的信中，德里达为这个对象提出很多种联想：一张网，一面筛网，一道格栅，一件弦乐器。\n\n这座花园可以像一面筛网，筛选和过滤不同信息；也可以像一件待演奏的乐器，形成一场合奏。\n\n花园的网格让它有可辨认的结构，而边缘的弯曲变形，又让它无法被固定为一种形态，保持开放性。\n\n一个物体，同时容纳着不同的形象、功能与可能性。\n\n埃森曼：多重秩序的叠合与生成\n\n在埃森曼的花园方案中，我们可以看到四组不同的空间参照：1867年拉维莱特的屠宰场、1848年的巴黎城墙、当时拉维莱特公园的设计方案，以及他此前在威尼斯的 Cannaregio 设计项目。\n\n他将来自不同时空与地点的空间秩序抽取出来，通过叠加、缩放与重组，让多重历史肌理共同参与花园的生成（Becoming）。由此形成的空间，不再遵循某一种单一的形式秩序，而是从不同历史参照的相互作用中不断展开。\n\n在这张爆炸轴测图中，构成花园的层层秩序被逐一拆解，揭示出整体背后的多重空间系统。\n\n花园仿佛一场由不同波段的声音叠加而成的演奏：每一层都带入一种独特的时空信息，彼此交织、混响，共同形成新的空间关系。改变其中任何一层，整体的形态与意义也将随之改变。\n\n德里达通过网、筛网与乐器的多重隐喻，让花园指向一种形态与意义始终开放的可能；埃森曼则通过类似蒙太奇的设计操作，让多重历史肌理成为空间生成的条件，使花园从不同的时空参照中不断展开。\n\n一个对象可以有多种形态，一座花园也可以拥有多重的历史与生成路径。\n\n德里达的哲学图示，还能被转译成哪些创作方式？当创作不再依赖单一的形式来源，而是在开放、多样且不稳定的条件中展开，这是否让我们更接近 Khôra？",
+            "en": "We set out to understand #Khôra# / #Chora# through an interdisciplinary collaboration between philosophy and architecture.\nIn 1985, philosopher Jacques Derrida and architect Peter Eisenman began collaborating on a garden design for Parc de la Villette in Paris. This collaboration was later published as the monograph #Chora L Works#, documenting their discussions, correspondence, sketches, and architectural proposals.\nWe place drawings by both creators side by side to observe how a philosophical concept enters architectural practice.\nDerrida: A Net? An Instrument?\nIn Derrida's hand-drawn sketch for the garden, we see an object with a grid at its center whose edges gradually warp and distort.\nIn his letters to Eisenman, Derrida suggested a range of associations for this object: a net, a sieve, a grille, a stringed instrument.\nThe garden could function like a sieve, sifting and filtering different kinds of information; or like an instrument waiting to be played, creating an ensemble.\nThe garden's grid gives it a recognizable structure, while the curving distortion of its edges prevents it from being fixed into a single form, keeping it open-ended.\nA single object holds diverse images, functions, and possibilities all at once.\nEisenman: Superimposition and Becoming of Multiple Orders\nIn Eisenman's garden scheme, we can identify four distinct sets of spatial references: the 1867 La Villette slaughterhouses, the 1848 Paris city walls, the contemporary design scheme for Parc de la Villette, and his earlier Cannaregio project in Venice.\nHe extracted spatial orders from different times and places, superimposing, scaling, and recombining them so that multiple historical textures co-participate in the garden's #becoming#. The resulting space no longer obeys a single formal order, but continually unfolds from the interplay among distinct historical references.\nIn this exploded axonometric drawing, the layered orders composing the garden are disassembled one by one, revealing the multiple spatial systems underlying the whole.\nThe garden resembles a performance woven from overlapping frequency bands of sound: each layer introduces distinct spatiotemporal information, interweaving and reverberating to forge new spatial relationships. Alter any single layer, and the form and meaning of the whole shift accordingly.\nThrough the multiple metaphors of net, sieve, and instrument, Derrida points the garden toward a possibility where form and meaning remain perpetually open; through montage-like design operations, Eisenman turns multiple historical textures into the very conditions for spatial generation, allowing the garden to continually unfold out of shifting spatiotemporal references.\nA single object can take on multiple forms, just as a single garden can hold multiple histories and pathways of becoming.\nInto what other creative modes can Derrida's philosophical diagram be translated? When creation no longer relies on a single formal origin, unfolding instead amid open, plural, and unstable conditions, does that bring us closer to #Khôra#?"
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "沐璨琦（Pills）",
+            "en": "Canqi Mu (Pills)"
+          },
+          "background": {
+            "zh": "设计师与研究者",
+            "en": "Designer and Researcher"
+          },
+          "date": "2026/01/17",
+          "images": [
+            {
+              "src": "images/廓落_note1_1.png",
+              "caption": {
+                "zh": "Photocopy of a draft of a letter to Peter Eisenman with drawing for the chora, Project for a Garden \n© Canadian Centre for Architecture",
+                "en": "Photocopy of a draft of a letter to Peter Eisenman with drawing for the chora, Project for a Garden \n© Canadian Centre for Architecture"
+              }
+            },
+            {
+              "src": "images/廓落_note1_2.png",
+              "caption": {
+                "zh": "Presentation drawing: exploded axonometric for Parc de la Villette, Paris\n© Canadian Centre for Architecture",
+                "en": "Presentation drawing: exploded axonometric for Parc de la Villette, Paris\n© Canadian Centre for Architecture"
+              }
+            }
+          ]
+        },
+        {
+          "content": {
+            "zh": "抛开含义，廓落是一个读起来很有快感的词。苏州话中，廓落廓落指衣服穿得宽松；可乐，也是cola成功的翻译。而廓落作为Khora的汉译，似乎其谐音的巧合也胜于用词用字的准确性。\n \n廓，外墙；落，原指草木掉下，引申为人的聚落，所以廓落自然可以是一种关于人的空间翻译，但同时在中文里，也曾表达过寂寞孤寥或是豁达宽宏。如果Khora让我们立即联想到一个广场、一个城市角落，诸如此类富有类型学与社会议题的空间，那么当我读出廓落的下一秒，有接着喃喃诗句的冲动，有时是国破山河在，城春草木深，有时是江山留胜迹，我辈复登临。",
+            "en": "Meaning aside, #kuòluò# (廓落) is a deeply gratifying word to say aloud. In the Suzhou dialect, the reduplicated #kuòluò-kuòluò# describes clothes that hang loosely and comfortably; similarly, #kělè# (可乐) stands as a triumphant transliteration of #cola#. Yet as a Chinese translation of #Khora#, #kuòluò# seems to owe its appeal less to lexical precision than to a happy phonetic coincidence.\n#Kuò# denotes an outer city wall; #luò#, originally referring to the falling of leaves and plants, came by extension to mean a human settlement. Naturally, then, #kuòluò# lends itself to a spatial translation centered on human dwelling—yet across Chinese literary history, the compound has also evoked both desolate solitude and expansive magnanimity. If #Khora# immediately calls to mind a public square or an urban corner—spaces freighted with architectural typology and social questions—then the split second I speak #kuòluò# aloud, I feel an impulse to murmur lines of classical poetry: sometimes Du Fu's \"The state is shattered, yet mountains and rivers remain; / In the city, spring arrives, and grasses and trees grow deep,\" and sometimes Meng Haoran's \"The rivers and mountains preserve their storied traces, / And we of this generation climb once more.\""
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "吴皓天，王赟",
+            "en": "Haotian Stewart Wu, Yun Cloe Wang"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2026/01/17"
+        }
+      ],
       "online_date": "2026/02/08"
     },
     {
@@ -3923,20 +4110,58 @@
       "comments": [
         {
           "content": {
-            "zh": "对于“反训词”的兴趣开始于对 #homo sacer# 这个词的译法讨论。对于这本阿甘本的著作，目前的中文译本可以找到“神圣人”和“牲人”两种用语。\n\n好友安太然提醒我们，拉丁语中的 #sacer# 本就是一个典型的“contronym”（反训词），兼有“神圣的、不可触碰的”和“臭名昭著的、被诅咒的”两重意思。可能这也是为什么 #homo sacer# 一词的译法存在如此多有趣的争议。\n\n另外，有几个成语是我在搜索反训词的相关知识的时候联想到的，几个好友也有补充：“差强人意”，原本的意思是“大体上能够让人满意”，但经常被误用为相反的意思。“万人空巷”，原本指的是人挤人的热闹盛况，很多时候被误用作相反的意思，“街上没人”。最有意思的应该是“空穴来风”，自相矛盾的两个意思已经写在现代汉语词典里了：原本比喻“传言有所依据”，现在用来指“传言没有依据”。\n\n可以说，反训词的诞生可以追溯到人类对某种“极端边界”的统整认知。比如 #sacer# 的原始内核指向了“与世俗社会隔离”的意思。这种绝对的隔离，一方面通向了至高的神圣，一方面也通向了被剥夺一切的诅咒。其语义在漫长的历史变迁中逐渐滑向了两极。\n\n不管是作为研究者还是写作者，我都总感到这种词语内部的张力蕴藏了某种迷人的诗意，它们身上带有历史投出的复杂阴影。我想对于诗人也是这样，词语自身的微缩的辩证法，或者说内聚的矛盾性，可以促使一些写作的发生。",
-            "en": "My interest in contronyms began with a discussion regarding the translation of #homo sacer#. For this seminal work by Giorgio Agamben, existing Chinese translations utilize two distinct terms: #Shengsheng Ren# (Sacred Man) and #Sheng Ren# (Sacrificial/Beastly Man).\n\nMy friend An Tairan reminded us that the Latin word #sacer# is a quintessential contronym, encompassing the dual meanings of \"sacred/untouchable\" and \"infamous/accursed.\" This duality is likely why the translation of #homo sacer# has sparked such a fascinating array of controversies.\n\nAdditionally, while researching contronyms, I thought of several Chinese idioms, with further contributions from friends. \"Cha Qiang Ren Yi\" originally meant \"generally satisfying,\" yet it is frequently misused to mean the exact opposite. \"Wan Ren Kong Xiang\" (thousands of people emptying the alleys) originally described a bustling, crowded spectacle, but is often misapplied to suggest the reverse: \"the streets are deserted.\" The most intriguing example is \"Kong Xue Lai Feng\" (wind coming from a hollow cave). Its two contradictory meanings are now both recorded in modern Chinese dictionaries: it originally served as a metaphor for \"rumors having a factual basis,\" whereas it is now used to mean \"rumors without foundation.\"\n\nOne could say that the birth of contronyms can be traced back to a unified human perception of \"extreme boundaries.\" For instance, the primal core of #sacer# points toward \"segregation from secular society.\" This absolute isolation leads, on one hand, toward the supreme sacred and, on the other, toward a curse of total deprivation. Over the long course of history, its semantics gradually drifted toward these two poles.\n\nWhether as a researcher or a writer, I always feel that the internal tension within such words harbors a captivating poetry; they carry with them the complex shadows cast by history. I imagine it is the same for poets; the miniature dialectic of the word itself—or its cohesive contradictoriness—can act as a catalyst for the act of writing."
+            "zh": "我们探讨过 #homo sacer# 这个词的译法问题。对于阿甘本的著作，中文译本可以找到“神圣人”和“牲人”两种用语。\n\n在推送发出后，我们的好友安太然补充提醒我们，拉丁语中的sacer本就是一个典型的“contronym”（反训词），兼有“神圣的、不可触碰的”和“臭名昭著的、被诅咒的”两重意思。可能这也是为什么 #homo sacer# 一词的译法存在如此多有趣的争议。\n\n我们借上这个由头，今天的推送就简单介绍“反训词”，并捎带上“反义复词”这个概念。当然，“反义复词”一般用在汉语的分析当中，英文中的相关词语是我们个人延伸出的，将它们称作“反义混成词”应该更为恰当。",
+            "en": "We previously explored the translation of the term homo sacer. In the Chinese editions of Giorgio Agamben’s works, two distinct renderings can be found: Shengsheng Ren (Sacred Man) and Sheng Ren (The Expendable/Sacrificial Man).\nFollowing our previous post, our friend An Tairan added a insightful reminder that the Latin word sacer is itself a quintessential contronym. It encompasses the dual meanings of \"sacred/inviolable\" and \"infamous/accursed.\" This inherent ambiguity likely explains why the translation of homo sacer remains a subject of such intriguing debate.\nTaking this as a starting point, today’s post will briefly introduce the concept of contronyms, along with the notion of antonymous compounds. While the latter is typically used in the analysis of the Chinese language, we have personally extended this logic to English. It would perhaps be more appropriate to refer to these English equivalents as antonymous portmanteaus."
           },
           "role": {
             "zh": "贡献者",
             "en": "Contributor"
           },
           "author": {
-            "zh": "陈飞樾",
-            "en": "Chen Feiyue"
+            "zh": "飞樾",
+            "en": "Feiyue"
           },
           "background": {
             "zh": "城市学",
             "en": "Urbanism"
+          },
+          "date": "2025/05/13"
+        },
+        {
+          "content": {
+            "zh": "有几个成语是我在搜索反训词的相关知识的时候联想到的，几个好友也有补充：“差强人意”，原本的意思是“大体上能够让人满意”，但经常被误用为相反的意思。“万人空巷”，原本指的是人挤人的热闹盛况，很多时候被误用作相反的意思，“街上没人”。最好笑的应该是“空穴来风”，自相矛盾的两个意思已经写在现代汉语词典里了：原本比喻“传言有所依据”，现在用来指“传言没有依据”。这些词再这样用下去，可能已经起不到交流的作用了…",
+            "en": "While researching contronyms, several Chinese idioms came to mind—some also suggested by friends. For instance, cha qiang ren yi (差强人意) originally meant \"largely satisfactory,\" yet it is frequently misused to convey the exact opposite. Then there is wan ren kong xiang (万人空巷), which describes a bustling scene where everyone has poured out of their homes to throng the streets; ironically, it is often misinterpreted to mean \"empty streets with no one in sight.\"\nPerhaps the most amusing case is kong xue lai feng (空穴来风). The two contradictory meanings are now both officially recorded in modern Chinese dictionaries: while it originally alluded to \"rumors having a factual basis,\" it is now commonly used to mean \"rumors with no basis at all.\" If we continue to use these words in such a manner, they may eventually lose their function as a medium for communication altogether..."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "飞樾",
+            "en": "Feiyue"
+          },
+          "background": {
+            "zh": "城市学",
+            "en": "Urbanism"
+          },
+          "date": "2025/05/13"
+        },
+        {
+          "content": {
+            "zh": "不知道算不算反训词相关现象，不过 fact 来自 拉丁文 factum 意思是「人做的一件事或者制作的一个东西」，后面衍生出事实（fact）和虚假（factitious）这两个方向的含义",
+            "en": "I am not certain if this strictly qualifies as a contronym-related phenomenon, but the word fact originates from the Latin factum, meaning \"a thing done\" or \"a thing made.\" Interestingly, it evolved into two divergent semantic directions: fact, representing objective reality, and factitious, which denotes something artificial or false."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "太然",
+            "en": "Tairan"
+          },
+          "background": {
+            "zh": "建筑史",
+            "en": "Architectural History"
           },
           "date": "2025/05/13"
         }
@@ -5585,6 +5810,25 @@
             "en": "Architecture"
           },
           "date": "2024/03/04"
+        },
+        {
+          "content": {
+            "zh": "关键词：城市漫游、情绪、环境、身体感知。\n\n心理地理学试图告诉你，城市如何作用于人的内心。\n对于普通人来说，在城市中漫步、观看可能是一种偶然发生的行为。在一座富有生机且多元的城市，每一条不同的街巷、场所，空间或开放或隐蔽，都形成了不同的场所氛围，并在人的内心投射进不同的情绪感受。\n而对于建筑摄影师来说，观看本身就是一种持续进行的生产活动。我们需要不断地行走、寻找、停留、等待，甚至反复回到同一个地方。我们是对城市不同空间的场所情绪感知较为敏锐的一群人。在拍摄过程中，我们在用自己的身体和感官，重新测绘空间。\n心理地理学的一种重要的实践方法：漂移（Dérive），是由法国思想家居伊·德波在20世纪50年代提出的，基本做法是人们可以暂时放弃日常生活中的既定路线和行动目的，任由城市环境引导自己的行走。比如跟随着耳中听到的引起你好奇的声音走街串巷，或者随机搭上第一辆开来的巴士，坐三站路后再原地随机搭乘下一辆巴士。\n那么，建筑摄影师脑海中的地图是什么样的？\n它可能记录着：\n· 哪一条街道在下午四点会迎来漂亮的侧光。\n· 哪一个街角能够同时看到传统民居与现代摩天大楼。\n· 哪一段台阶最容易发生有意思的人的活动。\n· 哪一个空间虽然在建筑图纸上毫不起眼，却令人产生强烈的停留欲望。\n· 哪一个地方值得在不同的季节、天气和时间里反复返回。\n这些信息在常规地图中几乎不存在，却直接决定了摄影师如何在空间中移动。\n以下是我在拍摄莫干山庾街燎原剧场时取景的几张照片[见图1]。\n它们的意义不仅在于从不同角度观察一个建筑，更重要的是将建筑物放置在不同的地理信息及环境因素中，结合周边的场地元素放在一起考察。你会发现随着视角和周围环境的转换，建筑物在其中展现出不同的气质。有喧闹的街道、僻静的居住区小巷、作为纯自然景观的山川小溪、以及建筑面前作为聚集功能的广场。我希望以一组照片表达出的信息是：这座建筑物是以怎样的姿态嵌入到了城市的肌理中，并与周围的一切发生融合或者冲突。我记录的重点也并不是建筑物自身，而是它周围发生的一系列事件，而建筑不过成为这些事件不可避免的物理背景。\n职业经验不仅改变了我观看城市的方式，也改变了我在城市中行动的方式。回应居伊·德波的实践做法，我称这种做法为“有目的的漫游 (Purposeful Drift)”。\n[见图2]\n这个方向甚至可以反过来回应心理地理学：不仅地理环境塑造人的心理，人的职业、记忆、欲望和审美经验，也在重新塑造其所感知的地理。",
+            "en": "Keywords: Urban wandering, emotion, environment, bodily perception.\nPsychogeography attempts to tell you how the city acts upon the human psyche.\nFor ordinary people, walking and looking in a city may be an incidental act. In a vibrant, pluralistic city, each distinct street, lane, and site—with spaces either open or secluded—creates its own affective atmosphere, casting different emotional resonances into the human psyche.\nFor architectural photographers, however, seeing itself is an ongoing act of production. We must constantly walk, search, linger, wait, and even return to the same spot time and again. We are a cohort particularly keen to the emotional affect of various urban spaces. In the process of photographing, we use our own bodies and senses to re-map space.\nA key practical method of psychogeography, the #dérive# (drift), was conceived by French theorist Guy Debord in the 1950s. Its fundamental practice involves temporarily abandoning the set routes and motivations of daily life, allowing the urban environment to guide one's steps. Examples include traversing streets and alleyways by following curious sounds that catch your ear, or hopping onto the very first bus that arrives, riding it for three stops, and then catching another random bus on the spot.\nWhat, then, does the map inside an architectural photographer's mind look like?\nIt might record: • Which street catches beautiful raking light at four in the afternoon. • Which street corner offers a simultaneous view of traditional vernacular dwellings and modern skyscrapers. • Which flight of steps is most likely to host interesting human activity. • Which space, though inconspicuous on architectural blueprints, sparks an intense urge to linger. • Which place is worth returning to repeatedly across different seasons, weather, and hours of the day.\nSuch information is virtually absent from conventional maps, yet it directly determines how a photographer moves through space.\nHere are a few photographs I took while documenting the Liaoyuan Theater in Yujie, Moganshan [see Figure 1].\nTheir significance lies not just in observing a building from diverse angles, but more importantly, in situating it within varying geographical information and environmental factors, examined in concert with the surrounding site elements. You find that as viewpoints and surroundings shift, the building reveals different facets of its temperament: there are bustling streets, quiet residential alleys, mountain streams acting as pure natural landscape, and the plaza out front serving as a gathering place. The message I hope to convey through this series of photographs is how the building embeds itself into the urban fabric, blending or colliding with everything around it. My focus of documentation is not the building in itself, but the sequence of events taking place around it—the architecture serving merely as the inescapable physical backdrop to these occurrences.\nProfessional experience has reshaped not only how I view the city, but how I navigate it. Responding to Guy Debord's practice, I call this approach #Purposeful Drift#.\n[see Figure 2]\nThis direction can even turn around to speak back to psychogeography: just as the geographical environment shapes the human psyche, so do one's profession, memories, desires, and aesthetic experience reshape the geography that one perceives."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "朱雨蒙（茭白工作室）",
+            "en": "Zhu Yumeng (Coppak Studio)"
+          },
+          "background": {
+            "zh": "建筑摄影",
+            "en": "Architecture Photography"
+          },
+          "date": "2024/03/04"
         }
       ],
       "online_date": "2026/02/08"
@@ -6580,6 +6824,25 @@
             "en": "Architecture"
           },
           "date": "2023/11/03"
+        },
+        {
+          "content": {
+            "zh": "有关褶子城市，首先的反应居然是，“饺子好吃不在褶上”。由此乱想下去，城市的活性与滋味是否可以由其形态上的褶皱度简单判断？折叠的力度受哪些功夫影响？褶子又如何抗衰老？\n\n举个栗子，北京算是褶子城市吗？好像不太行，应该算是摊大饼的专业户。就算曾经有过很多褶子，也被擀面杖一轮一轮压的服服帖帖。\n\n然而大饼也可以很好吃，尤其是陷儿够扎实，层叠得够多，皮儿烙得焦脆。好像越扯越远。\n\n还得回到正题，作为邻居，其实我们这次展览的作品 ——《余留地图/北京》，可以按照褶子的方式展开（的确有折）和解读（或者误读）。地图表面上是一个建筑团队的设计拼贴，实际上讲的是在历史缝隙中挣扎求生的个体故事，而这些故事，才是城市的真材实料。",
+            "en": "When it comes to the \"folded city,\" my very first reaction, oddly enough, was the old saying: \"What makes a dumpling delicious isn't its pleats.\" Letting my mind wander from there: can a city's vitality and flavor really be judged simply by how creased its form is? What kind of craft determines the force of the fold? And how do those creases resist aging?\nCase in point: does Beijing qualify as a folded city? Hardly—it is more of a master at rolling out giant flatbreads. Even if it once had plenty of folds, the rolling pin has pressed them flat, round after round, until they lie completely smooth.\nThen again, a flatbread can be delicious too—especially when the filling is hearty, the layers are generously stacked, and the crust is griddled crisp. I seem to be wandering further and further afield.\nBetter get back on track: as neighbors, our work for this exhibition—#Residual Map / Beijing#—can be unfolded (it does, in fact, have physical folds) and read (or misread) in the manner of a folded city. On the surface, the map appears to be a design collage by an architecture team; in truth, it tells the stories of individuals struggling to get by in the crevices of history—and those stories are the real substance of the city."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "岳峰（余留地）",
+            "en": "Yue Feng (designRESERVE)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2023/11/03"
         }
       ],
       "online_date": "2026/02/08"
@@ -6724,7 +6987,27 @@
           "en": "No author info yet."
         }
       },
-      "comments": [],
+      "comments": [
+        {
+          "content": {
+            "zh": "读到这个词条的第一反应是，如果把今天的中国城市画成诺利地图，会是什么样子？ \n我估计画出来的结果可能会更接近一张城市地铁线路图：沿着地铁站点，分布着大大小小的购物中心，它们构成地图上白色的底图；周围则是成片黑压压的住宅小区。罗马的教堂和广场所提供的公共空间以及它们所承担的城市功能，在今天的中国（甚至亚洲），很大程度上已经由商场接替了。不过，商场的白恐怕没有罗马教堂和广场的白那么纯粹。真要说的话，商场的白应该是一种带着灰度的白。\n最近网上正好有关于星巴克要求消费入座的热议。咖啡店要求消费入座合情合理——更应该问的是，为什么有这么多人即便不喝咖啡，也想去星巴克里坐着？这是不是因为城市里已经找不到多少其他不消费也能坐下来的公共场所了？\n中国城市公共空间的匮乏，已经是个老生常谈的话题。这与过去几十年城市建设中高度市场化的土地开发模式不无关系。当城市里几乎每一块土地都被赋予了极高的变现预期，留给那些无法直接产生经济效益的公共空间的余地，自然也就不多了。颇为矛盾的是，这套资本主义的城市开发逻辑一方面挤压了免费的公共空间，另一方面又以商业的形式向市民提供了大量更为优质却附带消费门槛的空间。商场的公共性很大程度上建立在“每个人都是潜在消费者”的假设上。最近一两年兴起一种做法：盘活国有资产来发展公园商业。这则更进一步，试图将原本免费开放的公共空间也转化为可以产生经济收益的资产。\n面对城市公共空间越来越依赖消费这一现状，如果要画一张今天的诺利地图，我觉得应该给它引入一个经济维度。地图上可以设置一个滑动条，分别显示一个人在不花钱、花50元、100元、500元（以此类推）的情况下，能够享有多少城市公共空间。不用真的画出来也能想象：随着预算的增加，整张地图会逐渐变白。一个人能够享有的城市空间，与其消费能力之间的关系，或许就能通过这种方式直观地呈现出来。\n我尤其好奇0元的那张地图。在这张图上，同一座城市不同区域之间公共资源分配的不均，应该会表现得尤为明显。互联网上有个说法，叫“梧桐树下的上海才是真的上海”。在上海所谓的梧桐区，即便不花一分钱也有相当丰富的街道可供闲逛，走几步或许还能碰上个街心公园或者小打卡点，这样延伸出了citywalk这种时髦词。而在一些被称作睡城的远郊，除了成片的住宅小区和地铁口的商场以外，可能连一条适合散步的街道都很难找到。同样是住在上海，一个人能够免费享有多少上海，很大程度上取决于他住在上海的什么地方。考虑到这些免费的公共资源，其价值往往早已体现在周边的房价和房租之中，归根结底，这种差异还是与收入有关。\n当然，也不是所有的白色都能用钱买来。比如北京有不少场所，只有具备特定身份的人才能进入。我在菲律宾马尼拉时，则更惊讶地发现，连很多道路都需要特殊通行证才能通行。权贵的车窗上贴满了各式各样的通行证，普通人却只能堵在公路上。\n再回过头来看，罗马教堂和广场的白恐怕也各有各的灰度。1748年诺利出版这张地图时，罗马的犹太隔离区仍然存在，隔离区的大门在夜间会被关闭。如果让当时的犹太人来画这张地图，想必呈现出来的黑白图底会很不一样。正如古希腊的民主只属于一部分人，公共空间中的公众在历史上也从来都有其特定的指代。资本主义大概只是让我们更容易用货币来量化这种由来已久的不平等。 \n说到底，每个人都有一张自己的诺利地图。如果把同一座城市里所有人的诺利地图以相同的透明度叠在一起，或许就能得到一张真正有灰度的诺利地图。这些重叠在一起的灰度，或许才是这座城市真正的样子。 ",
+            "en": "My immediate reaction upon reading this entry was to wonder: what would a contemporary Chinese city look like if drawn as a Nolli map?\nI suspect the result would look a lot like an urban subway map: clustered around the metro stops are shopping malls of every size, forming the white ground of the map, surrounded by dense, dark swaths of residential compounds. The public space and civic functions once provided by Rome's churches and piazzas have, in today's China—and across much of Asia—largely been taken over by the shopping mall. Yet the white of a shopping mall is hardly as pure as that of a Roman church or piazza. Truth be told, a mall's white is really a white tinged with gray.\nRecently, there has been heated debate online over Starbucks requiring customers to make a purchase in order to sit down. A café asking patrons to buy something for a seat makes perfect sense—the real question is why so many people want to sit in a Starbucks even when they aren't drinking coffee. Could it be because there are scarcely any public spaces left in the city where you can sit down without spending money?\nThe scarcity of public space in Chinese cities is already a well-worn topic. It has everything to do with the highly market-driven model of urban land development over the past several decades. When nearly every parcel of urban land is saddled with steep expectations of monetization, little room is left for public spaces that generate no direct financial return. Paradoxically, this capitalist logic of urban development squeezes out free public space on the one hand, while on the other it supplies citizens—in commercial form—with an abundance of higher-quality spaces that come with a spending threshold. A mall's \"publicness\" rests largely on the assumption that everyone is a potential consumer. Over the past year or two, a new trend has emerged: revitalizing state-owned assets by introducing commercial retail into public parks. This goes a step further, seeking to convert even formerly free, open public spaces into revenue-generating assets.\nConfronted with an urban public realm that increasingly hinges on consumption, I think any Nolli map drawn today ought to incorporate an economic dimension. The map could feature a slider showing how much urban public space a person can access when spending 0, 50, 100, or 500 yuan, and so on. You don't even need to draw it to picture the effect: as the budget goes up, the map gradually turns white. The relationship between how much of the city one can enjoy and one's purchasing power could be made immediately visible in this way.\nI am especially curious about the zero-yuan map. On that map, the unequal distribution of public resources across different districts of the same city would stand out in sharp relief. There is a popular saying online: \"The real Shanghai is the Shanghai beneath the plane trees.\" In Shanghai's so-called Plane Tree District, even without spending a cent, there is a rich network of streets made for strolling; every few steps, you might stumble upon a pocket park or a photogenic corner—the very environment that gave rise to the trendy buzzword #citywalk#. By contrast, in the far-flung suburbs known as bedroom communities, aside from endless blocks of housing compounds and the mall by the subway exit, you might struggle to find even a single street pleasant enough for a walk. Both residents live in Shanghai, yet how much of Shanghai one can enjoy for free depends largely on which part of the city one calls home. And considering that the value of these free public amenities is almost always baked into surrounding property prices and rents, at bottom, this disparity still comes down to income.\nOf course, not every patch of white can be bought with money. In Beijing, for instance, plenty of places are accessible only to those with specific status or credentials. When I was in Manila, in the Philippines, I was even more surprised to discover that many roads require special passes just to drive through. The windshields of the powerful are plastered with all manner of permits and stickers, while ordinary drivers are left stuck in gridlock on the public highways.\nLooking back, then, even the white of Rome's churches and piazzas likely carried its own shades of gray. When Nolli published his map in 1748, the Roman Ghetto still existed, and its gates were locked every night. Had the Jews of that era drawn the map themselves, the resulting black-and-white figure-ground would surely have looked very different. Just as ancient Greek democracy belonged only to a select few, the \"public\" in public space has historically always referred to a specific, circumscribed group. Capitalism has perhaps simply made it easier to quantify this age-old inequality in monetary terms.\nUltimately, everyone carries their own Nolli map. If we were to layer the Nolli maps of every resident in a city on top of one another at equal opacity, we might arrive at a Nolli map rendered in genuine shades of gray. And those overlapping tones of gray may well be the true portrait of the city."
+          },
+          "role": {
+            "zh": "贡献者",
+            "en": "Contributor"
+          },
+          "author": {
+            "zh": "徐之非、张子墨（蹊径设计）",
+            "en": "Xu Zhifei, Zhang Zimo (ELSE)"
+          },
+          "background": {
+            "zh": "建筑",
+            "en": "Architecture"
+          },
+          "date": "2023/11/14"
+        }
+      ],
       "online_date": "2026/02/08"
     },
     {
@@ -7850,7 +8133,7 @@
           "date": "2026/10/29",
           "images": [
             {
-              "image": "images/嘉豪_note1_1.png",
+              "src": "images/嘉豪_note1_1.png",
               "caption": {
                 "zh": "陆逊（文冬）·川剧《八阵图》。\n图源：搜狐网，《中华戏曲》栏目。",
                 "en": ""
